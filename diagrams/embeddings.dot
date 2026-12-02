@@ -1,5 +1,5 @@
 // Node = consequence system (theories, queries, entailment). A -> B: an embedding, i.e. translations
-// τ of theories and queries with  τ(Γ) ⊨_B τ(φ) ⟺ Γ ⊨_A φ  (Cslib.Logic.ConsequenceSystem.Embedding).
+// τ of theories and queries with  τ(Γ) ⊨_B τ(φ) ⟺ Γ ⊨_A φ  (Cslib.Logic.EntailmentSystem.ConservativeTranslation).
 // Coverage: cslib branch logic-embeddings (local) and its pinned Mathlib.
 digraph embeddings {
   rankdir=BT; newrank=true; nodesep=0.4; ranksep=0.4; fontname="DejaVu Sans";
@@ -10,41 +10,52 @@ digraph embeddings {
   // Colours: none #e6e6e6, partial #dce9f9, full #a9cdf0.
 
   DL [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
-    <tr><td><font point-size="12"><b>Function-free Horn programs (e.g. Datalog)</b></font><br/>theory: safe rules + input facts; query: ground atom;<br/>entailment: in every model containing the facts</td></tr>
-    <tr><td bgcolor="#d4edda" align="left">local: FunctionFreeHorn/Consequence.lean: consequenceSystem;<br align="left"/>entails_iff_derives<br align="left"/>guarantee: safe programs, eval terminates and = entailment<br align="left"/>(Basic.lean mem_eval_iff; SemiNaive.lean)<br align="left"/></td></tr></table>>];
+    <tr><td><font point-size="12"><b>Function-free Horn programs (e.g. Datalog)</b></font></td></tr>
+    <tr><td align="left">theory: safe rules h ← b₁,…,bₙ and input facts; predicates have fixed arities<br align="left"/>query: a fact p(c₁,…,cₙ)<br align="left"/>entailed: true in every model of the rules that contains the input facts<br align="left"/></td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: FunctionFreeHorn/Consequence.lean: entailmentSystem;<br align="left"/>entails_iff_derives<br align="left"/>guarantee: safe programs, eval terminates and = entailment<br align="left"/>(Basic.lean mem_eval_iff; SemiNaive.lean)<br align="left"/></td></tr></table>>];
   HORN [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
-    <tr><td><font point-size="12"><b>Propositional definite Horn programs</b></font><br/>theory: set of clauses; query: atom;<br/>entailment: in every model</td></tr>
-    <tr><td bgcolor="#d4edda" align="left">local: Propositional/Horn/Consequence.lean: consequenceSystem;<br align="left"/>entails_iff_derives<br align="left"/></td></tr></table>>];
+    <tr><td><font point-size="12"><b>Propositional definite Horn programs</b></font></td></tr>
+    <tr><td align="left">theory: a set of clauses a₁ ∧ … ∧ aₙ → a<br align="left"/>query: an atom a<br align="left"/>entailed: true in every truth assignment satisfying the clauses<br align="left"/></td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: Propositional/Horn/Consequence.lean: entailmentSystem;<br align="left"/>entails_iff_derives<br align="left"/></td></tr></table>>];
   FHORN [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
-    <tr><td><font point-size="12"><b>Finite propositional definite Horn programs</b></font><br/>theory: finite set of clauses; query: atom</td></tr>
-    <tr><td bgcolor="#d4edda" align="left">local: Propositional/Horn/Consequence.lean: finConsequenceSystem<br align="left"/>guarantee: naiveEval terminates and = entailment<br align="left"/>(NaiveEvaluation.lean mem_naiveEval_iff)<br align="left"/></td></tr></table>>];
+    <tr><td><font point-size="12"><b>Finite propositional definite Horn programs</b></font></td></tr>
+    <tr><td align="left">theory: a finite set of clauses a₁ ∧ … ∧ aₙ → a<br align="left"/>query: an atom a<br align="left"/>entailed: true in every truth assignment satisfying the clauses<br align="left"/></td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: Propositional/Horn/Consequence.lean: finEntailmentSystem<br align="left"/>guarantee: naiveEval terminates and = entailment<br align="left"/>(NaiveEvaluation.lean mem_naiveEval_iff)<br align="left"/></td></tr></table>>];
   PS [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
-    <tr><td><font point-size="12"><b>Horn programs with function symbols (e.g. pure Prolog)</b></font><br/>theory: set of rules over a first-order language; query: ground atom;<br/>entailment: in every Herbrand model</td></tr>
-    <tr><td bgcolor="#d4edda" align="left">local: FirstOrderHorn/Basic.lean: consequenceSystem;<br align="left"/>entails_iff_derives<br align="left"/>guarantee: none (entailment undecidable)<br align="left"/></td></tr></table>>];
+    <tr><td><font point-size="12"><b>Horn programs with function symbols (e.g. pure Prolog)</b></font></td></tr>
+    <tr><td align="left">theory: rules h ← b₁,…,bₙ whose terms use function symbols<br align="left"/>query: a ground atom<br align="left"/>entailed: true in every Herbrand model of the rules<br align="left"/></td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: FirstOrderHorn/Basic.lean: entailmentSystem;<br align="left"/>entails_iff_derives<br align="left"/>guarantee: none (entailment undecidable)<br align="left"/></td></tr></table>>];
   CHC [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
-    <tr><td><font point-size="12"><b>Constrained Horn clauses</b></font><br/>theory: clauses with a constraint over a fixed structure;<br/>query: closed atom; entailment: in every interpretation</td></tr>
-    <tr><td bgcolor="#d4edda" align="left">local: ConstrainedHorn/Basic.lean: consequenceSystem<br align="left"/></td></tr></table>>];
+    <tr><td><font point-size="12"><b>Constrained Horn clauses</b></font></td></tr>
+    <tr><td align="left">theory: clauses h ← b₁,…,bₙ, φ; φ a constraint over a fixed structure D;<br align="left"/>head an atom or a constraint (⊥ for a goal)<br align="left"/>query: a predicate applied to elements of D<br align="left"/>entailed: true in every interpretation of the predicates over D<br align="left"/>satisfying the clauses<br align="left"/></td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: ConstrainedHorn/Basic.lean: entailmentSystem<br align="left"/></td></tr></table>>];
   GE [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
-    <tr><td><font point-size="12"><b>Ground equations</b></font><br/>theory: equations between closed terms; query: one such;<br/>entailment: in every structure</td></tr>
-    <tr><td bgcolor="#d4edda" align="left">local: Equational/Basic.lean: consequenceSystem L Empty<br align="left"/></td></tr>
+    <tr><td><font point-size="12"><b>Ground equations</b></font></td></tr>
+    <tr><td align="left">theory: equations s = t between closed terms<br align="left"/>query: an equation between closed terms<br align="left"/>entailed: true in every nonempty structure satisfying the equations<br align="left"/></td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: Equational/Basic.lean: entailmentSystem L Empty<br align="left"/></td></tr>
     <tr><td bgcolor="#dce9f9" align="left">Mathlib: partial<br align="left"/>conGen, ringConGen (Mul/Add/ring only)<br align="left"/>ModelTheory.Prestructure (any signature,<br align="left"/>congruence given, not generated)<br align="left"/></td></tr></table>>];
   EQ [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
-    <tr><td><font point-size="12"><b>Equational theories</b></font><br/>theory: equations between terms; query: equation;<br/>entailment: in every structure</td></tr>
-    <tr><td bgcolor="#d4edda" align="left">local: Equational/Basic.lean: consequenceSystem<br align="left"/></td></tr>
+    <tr><td><font point-size="12"><b>Equational theories</b></font></td></tr>
+    <tr><td align="left">theory: equations s = t between terms, variables read as ∀<br align="left"/>query: an equation<br align="left"/>entailed: true in every nonempty structure satisfying the equations<br align="left"/></td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: Equational/Basic.lean: entailmentSystem<br align="left"/></td></tr>
     <tr><td bgcolor="#dce9f9" align="left">Mathlib: partial<br align="left"/>ModelTheory.Term (no Structure instance)<br align="left"/>Endofunctor.Algebra initial + Lambek; QPF.Fix<br align="left"/>monads, Eilenberg–Moore algebras<br align="left"/>missing: terms / equations, Lawvere, Birkhoff<br align="left"/></td></tr></table>>];
   HEF [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
-    <tr><td><font point-size="12"><b>Universal Horn logic with equality</b></font><br/>theory: rules over relation atoms and equations;<br/>query: atom; entailment: in every structure</td></tr>
-    <tr><td bgcolor="#d4edda" align="left">local: HornEquality/Basic.lean: consequenceSystem<br align="left"/></td></tr></table>>];
+    <tr><td><font point-size="12"><b>Universal Horn logic with equality</b></font></td></tr>
+    <tr><td align="left">theory: rules h ← b₁,…,bₙ over relation atoms and equations, variables read as ∀<br align="left"/>query: a relation atom or an equation<br align="left"/>entailed: true in every nonempty structure satisfying the rules<br align="left"/></td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: HornEquality/Basic.lean: entailmentSystem<br align="left"/></td></tr></table>>];
   FOL [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#0072B2">
-    <tr><td><font point-size="12"><b>Full first-order logic with equality</b></font><br/>Vampire, E</td></tr>
-    <tr><td bgcolor="#e6e6e6" align="left">cslib: none<br align="left"/></td></tr>
+    <tr><td><font point-size="12"><b>Full first-order logic with equality (Vampire, E)</b></font></td></tr>
+    <tr><td align="left">theory: a set of sentences<br align="left"/>query: a sentence<br align="left"/>entailed: true in every nonempty structure satisfying the sentences<br align="left"/></td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: FirstOrder/Consequence.lean: firstOrderEntailmentSystem<br align="left"/></td></tr>
     <tr><td bgcolor="#a9cdf0" align="left">Mathlib: full (semantics)<br align="left"/>ModelTheory: Syntax (BoundedFormula.equal),<br align="left"/>Semantics, Satisfiability<br align="left"/></td></tr></table>>];
   SMT [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
-    <tr><td><font point-size="12"><b>First-order logic modulo theories (SMT: Z3, cvc5)</b></font><br/>theory: sentences; some symbols have a fixed meaning;<br/>entailment: in every structure with that meaning</td></tr>
-    <tr><td bgcolor="#d4edda" align="left">local: FirstOrder/Modulo.lean: moduloConsequenceSystem<br align="left"/></td></tr></table>>];
+    <tr><td><font point-size="12"><b>First-order logic modulo theories (SMT: Z3, cvc5)</b></font></td></tr>
+    <tr><td align="left">theory: a set of sentences; some symbols have a meaning fixed by a class K of structures<br align="left"/>query: a sentence<br align="left"/>entailed: true in every nonempty structure in K satisfying the sentences<br align="left"/></td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: FirstOrder/Modulo.lean: moduloEntailmentSystem<br align="left"/></td></tr></table>>];
   HOL [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
-    <tr><td><font point-size="12"><b>Higher-order logic (Isabelle/HOL)</b></font><br/>theory: formulas of simple type theory;<br/>entailment: standard semantics, every interpretation</td></tr>
-    <tr><td bgcolor="#d4edda" align="left">local: HigherOrder/Basic.lean: consequenceSystem<br align="left"/></td></tr></table>>];
+    <tr><td><font point-size="12"><b>Higher-order logic (Isabelle/HOL)</b></font></td></tr>
+    <tr><td align="left">theory: a set of formulas of simple type theory, variables read as ∀<br align="left"/>query: a formula<br align="left"/>entailed: true in every standard interpretation satisfying the formulas<br align="left"/></td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: HigherOrder/Basic.lean: entailmentSystem<br align="left"/></td></tr></table>>];
 
   { rank=same; DL; GE; }
   { rank=same; FHORN; LEG; }
