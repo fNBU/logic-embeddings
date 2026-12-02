@@ -1,0 +1,4 @@
+[submodule "cslib"]
+	path = cslib
+	url = https://github.com/fNBU/cslib.git
+	branch = logic-embeddings

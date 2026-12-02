@@ -1,0 +1,102 @@
+// Node = consequence system (theories, queries, entailment). A -> B: an embedding, i.e. translations
+// τ of theories and queries with  τ(Γ) ⊨_B τ(φ) ⟺ Γ ⊨_A φ  (Cslib.Logic.ConsequenceSystem.Embedding).
+// Coverage: cslib branch logic-embeddings (local) and its pinned Mathlib.
+digraph embeddings {
+  rankdir=BT; newrank=true; nodesep=0.4; ranksep=0.4; fontname="DejaVu Sans";
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [color="#555555", style=dashed, arrowsize=0.8, fontname="DejaVu Sans", fontsize=10];
+
+  // Node label template: title row, then one row per library.
+  // Colours: none #e6e6e6, partial #dce9f9, full #a9cdf0.
+
+  DL [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
+    <tr><td><font point-size="12"><b>Function-free Horn programs (e.g. Datalog)</b></font><br/>theory: safe rules + input facts; query: ground atom;<br/>entailment: in every model containing the facts</td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: FunctionFreeHorn/Consequence.lean: consequenceSystem;<br align="left"/>entails_iff_derives<br align="left"/>guarantee: safe programs, eval terminates and = entailment<br align="left"/>(Basic.lean mem_eval_iff; SemiNaive.lean)<br align="left"/></td></tr></table>>];
+  HORN [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
+    <tr><td><font point-size="12"><b>Propositional definite Horn programs</b></font><br/>theory: set of clauses; query: atom;<br/>entailment: in every model</td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: Propositional/Horn/Consequence.lean: consequenceSystem;<br align="left"/>entails_iff_derives<br align="left"/></td></tr></table>>];
+  FHORN [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
+    <tr><td><font point-size="12"><b>Finite propositional definite Horn programs</b></font><br/>theory: finite set of clauses; query: atom</td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: Propositional/Horn/Consequence.lean: finConsequenceSystem<br align="left"/>guarantee: naiveEval terminates and = entailment<br align="left"/>(NaiveEvaluation.lean mem_naiveEval_iff)<br align="left"/></td></tr></table>>];
+  PS [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
+    <tr><td><font point-size="12"><b>Horn programs with function symbols (e.g. pure Prolog)</b></font><br/>theory: set of rules over a first-order language; query: ground atom;<br/>entailment: in every Herbrand model</td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: FirstOrderHorn/Basic.lean: consequenceSystem;<br align="left"/>entails_iff_derives<br align="left"/>guarantee: none (entailment undecidable)<br align="left"/></td></tr></table>>];
+  CHC [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
+    <tr><td><font point-size="12"><b>Constrained Horn clauses</b></font><br/>theory: clauses with a constraint over a fixed structure;<br/>query: closed atom; entailment: in every interpretation</td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: ConstrainedHorn/Basic.lean: consequenceSystem<br align="left"/></td></tr></table>>];
+  GE [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
+    <tr><td><font point-size="12"><b>Ground equations</b></font><br/>theory: equations between closed terms; query: one such;<br/>entailment: in every structure</td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: Equational/Basic.lean: consequenceSystem L Empty<br align="left"/></td></tr>
+    <tr><td bgcolor="#dce9f9" align="left">Mathlib: partial<br align="left"/>conGen, ringConGen (Mul/Add/ring only)<br align="left"/>ModelTheory.Prestructure (any signature,<br align="left"/>congruence given, not generated)<br align="left"/></td></tr></table>>];
+  EQ [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
+    <tr><td><font point-size="12"><b>Equational theories</b></font><br/>theory: equations between terms; query: equation;<br/>entailment: in every structure</td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: Equational/Basic.lean: consequenceSystem<br align="left"/></td></tr>
+    <tr><td bgcolor="#dce9f9" align="left">Mathlib: partial<br align="left"/>ModelTheory.Term (no Structure instance)<br align="left"/>Endofunctor.Algebra initial + Lambek; QPF.Fix<br align="left"/>monads, Eilenberg–Moore algebras<br align="left"/>missing: terms / equations, Lawvere, Birkhoff<br align="left"/></td></tr></table>>];
+  HEF [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
+    <tr><td><font point-size="12"><b>Universal Horn logic with equality</b></font><br/>theory: rules over relation atoms and equations;<br/>query: atom; entailment: in every structure</td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: HornEquality/Basic.lean: consequenceSystem<br align="left"/></td></tr></table>>];
+  FOL [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#0072B2">
+    <tr><td><font point-size="12"><b>Full first-order logic with equality</b></font><br/>Vampire, E</td></tr>
+    <tr><td bgcolor="#e6e6e6" align="left">cslib: none<br align="left"/></td></tr>
+    <tr><td bgcolor="#a9cdf0" align="left">Mathlib: full (semantics)<br align="left"/>ModelTheory: Syntax (BoundedFormula.equal),<br align="left"/>Semantics, Satisfiability<br align="left"/></td></tr></table>>];
+  SMT [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
+    <tr><td><font point-size="12"><b>First-order logic modulo theories (SMT: Z3, cvc5)</b></font><br/>theory: sentences; some symbols have a fixed meaning;<br/>entailment: in every structure with that meaning</td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: FirstOrder/Modulo.lean: moduloConsequenceSystem<br align="left"/></td></tr></table>>];
+  HOL [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#00795A">
+    <tr><td><font point-size="12"><b>Higher-order logic (Isabelle/HOL)</b></font><br/>theory: formulas of simple type theory;<br/>entailment: standard semantics, every interpretation</td></tr>
+    <tr><td bgcolor="#d4edda" align="left">local: HigherOrder/Basic.lean: consequenceSystem<br align="left"/></td></tr></table>>];
+
+  { rank=same; DL; GE; }
+  { rank=same; FHORN; LEG; }
+  DL [group=a]; PS [group=a];
+  { rank=same; HORN; PS; }
+  { rank=same; PS; EQ; CHC; }
+
+  DL -> PS [color="#00795A", penwidth=1.5, style=solid, fontcolor="#00795A",
+            label="   toFirstOrderHorn\l   constants ↦ 0-ary functions; needs a constant\l"];
+  DL -> CHC [color="#00795A", penwidth=1.5, style=solid, fontcolor="#00795A",
+    label="   toConstrainedHorn\l   needs a constant\l"];
+  // A double line marks an arrow proved to be a local embedding (Cslib.Logic.LocalEmbedding).
+  // An edge with class="no-reverse" is one for which it is also proved that no local embedding goes
+  // in the opposite direction; arrow_tails.py draws a hook on its tail, as on the arrow ↪.
+  GE -> EQ [color="#00795A:invis:#00795A", penwidth=1.5, style=solid, fontcolor="#00795A", weight=4,
+    label="   localOfGround\l"];
+  PS -> HEF [color="#00795A", penwidth=1.5, style=solid, fontcolor="#00795A",
+    label="   ofFirstOrderHorn\l   needs a closed term\l"];
+  EQ -> HEF [color="#00795A", penwidth=1.5, style=solid, fontcolor="#00795A",
+    label="   ofEquational\l   equation ↦ rule with no body\l"];
+  // An arrow that is the composition of two drawn arrows is not drawn:
+  // DL -> FOL = DL -> PS -> FOL (toFirstOrderHorn_trans_toFirstOrder_agrees),
+  // PS -> FOL = PS -> HEF -> FOL (ofFirstOrderHorn_trans_toFirstOrder_agrees),
+  // FHORN -> HORN = FHORN -> DL -> HORN up to renaming atoms (finEmbedding_trans_mapEmbedding_agrees).
+  // Edges that cross the canonical-model boundary span two ranks, leaving room for the line drawn by boundary_line.py.
+  HEF -> FOL [color="#00795A", penwidth=1.5, style=solid, fontcolor="#00795A", minlen=2,
+    label="   HornEquality.toFirstOrder\l   rules ↦ ∀-closed implications\l"];
+  CHC -> SMT [color="#00795A", penwidth=1.5, style=solid, fontcolor="#00795A", weight=0.3, minlen=2,
+    label="   toModulo\l   background: structures isomorphic to D\l"];
+  FOL -> SMT [color="#00795A", penwidth=1.5, style=solid, fontcolor="#00795A", weight=10,
+    label="   ofFirstOrder\l   empty background\l"];
+  FOL -> HOL [color="#00795A", penwidth=1.5, style=solid, fontcolor="#00795A", weight=10,
+    label="   HigherOrder.ofFirstOrder\l   symbols ↦ typed constants\l"];
+  FHORN -> DL [color="#00795A", penwidth=1.5, style=solid, weight=1, fontcolor="#00795A",
+               label="   ofFinHorn\l   atom ↦ 0-ary predicate\l"];
+  DL -> HORN [color="#00795A", penwidth=1.5, style=solid, weight=3, fontcolor="#00795A",
+              label="   toHorn\l   grounding: all rule instances\l"];
+
+  subgraph cluster_legend {
+    label="Legend"; labelloc=b; labeljust=l; fontname="DejaVu Sans"; fontsize=11; color="#767676"; style=rounded;
+    LEG [label=<<table border="0" cellspacing="1" cellpadding="2">
+      <tr><td colspan="3" align="left"><b>Node: theories, queries, entailment.<br align="left"/>Arrow from A to B: embedding,<br align="left"/>Γ ⊧ φ in A ⟺ τ(Γ) ⊧ τ(φ) in B</b><br align="left"/></td></tr>
+      <tr><td colspan="3" align="left"><b>Line: solid = formalized somewhere;<br align="left"/>dashed = not formalized</b><br align="left"/></td></tr>
+      <tr><td align="left"><font color="#00795A">━━━▶</font></td><td colspan="2" align="left">single arrow: embedding proved</td></tr>
+      <tr><td align="left"><font color="#00795A">═══▶</font></td><td colspan="2" align="left">double arrow: also proved local (each<br align="left"/>constructor rewritten where it stands)<br align="left"/></td></tr>
+      <tr><td align="left"><font color="#00795A"><b>↪</b></font></td><td colspan="2" align="left">hooked tail: also proved that no local<br align="left"/>embedding goes back<br align="left"/></td></tr>
+      <tr><td align="left"><font color="#555555">╍╍╍▶</font></td><td colspan="2" align="left">dashed arrow: not formalized</td></tr>
+      <tr><td colspan="3" align="left"><b>Colour = where:</b><br align="left"/></td></tr>
+      <tr><td bgcolor="#e6e6e6" border="1" cellpadding="4" color="#767676" style="dashed">grey</td><td align="left" colspan="2">nowhere</td></tr>
+      <tr><td bgcolor="#dce9f9" border="1" cellpadding="4" color="#0072B2" style="dashed">light blue</td><td align="left" colspan="2">Mathlib has parts only (still dashed)</td></tr>
+      <tr><td bgcolor="#a9cdf0" border="1" cellpadding="4" color="#0072B2">blue</td><td align="left" colspan="2">Mathlib (and/or upstream cslib)</td></tr>
+      <tr><td bgcolor="#d4edda" border="1" cellpadding="4" color="#00795A">green</td><td align="left" colspan="2">local cslib branch, not upstream</td></tr>
+      <tr><td colspan="3" align="left">Guarantees (termination, completeness of an algorithm) are<br align="left"/>per node and do not transfer along arrows.<br align="left"/></td></tr></table>>];
+  }
+}
