@@ -48,18 +48,20 @@ A `ConservativeTranslation` may translate a theory by any function, so one exist
 
 Worked pattern, done once for ground equations → equational theories in `Cslib/Logics/Equational/Local.lean`: (1) present the logic as a `SyntacticLogic`; (2) prove the presentation isomorphic to the existing entailment system of the node; (3) give the `LocalEmbedding`; (4) prove that it agrees with the existing translation through the isomorphisms.
 
-Still to do, in `Cslib/Logics/LocalEmbeddings.lean`:
+Presentations are in each logic's `Local.lean`; each arrow and each non-existence statement has a file in `Cslib/Logics/Arrows/`. All nine arrows are proved local. Proved that no local embedding goes back: function-free Horn → finite propositional Horn, Horn with function symbols → function-free Horn, Horn with equality → Horn with function symbols, first-order → Horn with equality (and → Horn with function symbols), higher-order → first-order.
 
-- Write the presentations of the other logics (propositional Horn is written; seven are `sorry`), each with its isomorphism to the existing entailment system. They must follow the corrected definitions from the review fixes.
-- Prove the nine arrows stated there as local embeddings.
-- Prove the four non-existence statements stated there: function-free Horn → propositional Horn (grounding is not local), Horn with equality → Horn with function symbols, first-order logic → Horn with function symbols, higher-order logic → first-order logic. Their hypotheses on the languages are in the docstrings and not yet in the statements.
-- State and prove that no local embedding goes from equational theories to ground equations, for a language with two distinct closed terms and enough variables. That would give the first hooked arrow in the diagram.
+Still to do:
+
+- No local embedding from equational theories to ground equations (`Equational_isEmpty_localEmbedding_ground.lean`, `sorry`). Needs a congruence-closure lemma and a model construction for ground equations; an agent estimated several hundred lines and found the facts listed in the file's history (commit after d6f10e12).
+- Grounding is not local: function-free Horn → propositional Horn (`Horn_isEmpty_localEmbedding_functionFree.lean`, `sorry`); the proof for finite propositional Horn says it does not use finiteness.
+- Reverse statements not yet stated: constrained Horn → function-free Horn, Horn with equality → equational theories, modulo theories → constrained Horn, modulo theories → first-order.
+- First-order → higher-order is proved only for domains in `Type 0` and countably many variable names, because the higher-order presentation fixes the domain universe and names variables by `ℕ`.
+- The presentations of first-order logic and modulo theories are not yet related to the existing entailment systems (`ofFirstOrder`, `ofModulo` are `sorry`): de Bruijn versus named variables. The constrained Horn presentation has no constant for elements of `D`, so it is not related to queries over `L[[D]]`.
+- Query semantics, now settled: in function-free Horn query variables range over `Option Const`; in Horn with function symbols each query variable is a fresh constant; first-order, modulo and higher-order logic have a sentence sort `axiom`, so that sentence and query sorts differ in every logic.
 
 Design holes:
 
 - `Translation.Uniform` is `sorry`: how to say that constructors differing only in a symbol (a predicate, a variable name) are translated alike. Without it a translation can hide arbitrary information in its choice per symbol.
-- Equational logic uses one sort for sentences and queries, and Horn with equality uses rules and atoms. A translation maps a sort to one sort, so equational theories → Horn with equality is not a local embedding as the logics are shaped. Candidate fix: queries of Horn with equality are rules with no body.
-- First-order logic must be presented over open formulas (free variables read as universally quantified) for the Horn-to-first-order translations to be local.
 - The sort type of a presented logic is only definitionally equal to its inductive type, and the theory and query types of an entailment system do not unfold for elaboration; `rw` and `Set.image_image` fail and membership needs type ascriptions. Reducible projections or `simp` lemmas per presentation would fix this.
 
 Diagram notation: a double line marks an arrow proved to be a local embedding; a hooked tail (`class="no-reverse"` on the edge in the dot file) marks one for which it is also proved that no local embedding goes back.
