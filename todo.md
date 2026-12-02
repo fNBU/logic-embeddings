@@ -48,7 +48,7 @@ A `ConservativeTranslation` may translate a theory by any function, so one exist
 
 Worked pattern, done once for ground equations → equational theories in `Cslib/Logics/Equational/Local.lean`: (1) present the logic as a `SyntacticLogic`; (2) prove the presentation isomorphic to the existing entailment system of the node; (3) give the `LocalEmbedding`; (4) prove that it agrees with the existing translation through the isomorphisms.
 
-Presentations are in each logic's `Local.lean`; each arrow and each non-existence statement has a file in `Cslib/Logics/Arrows/`. All nine arrows are proved local. Proved that no local embedding goes back along eight of them: all except ground equations → equational theories. Grounding (function-free Horn → propositional Horn) is proved not local. The first-order and modulo presentations are related to the existing systems for infinite `Var`.
+Presentations are in each logic's `Local.lean`; each arrow and each non-existence statement has a file in `Cslib/Logics/Arrows/`. All ten arrows of the diagram other than grounding are proved local. Along eight of them it is also proved that no local embedding goes back; the exceptions are ground equations → equational theories (open) and first-order → modulo theories (a local embedding back exists). Grounding (function-free Horn → propositional Horn) is proved not local. The first-order and modulo presentations are related to the existing systems for infinite `Var`.
 
 Still to do:
 
