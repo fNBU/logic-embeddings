@@ -57,6 +57,11 @@ digraph embeddings {
     <tr><td align="left">theory: a set of formulas of simple type theory, with variables read as holding for all values<br align="left"/>query: such a formula q<br align="left"/>entailed: every standard interpretation in which every formula of the theory is true makes q true<br align="left"/></td></tr>
     <tr><td bgcolor="#d4edda" align="left">local: HigherOrder/Basic.lean: entailmentSystem<br align="left"/></td></tr></table>>];
 
+  SND [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="5" color="#767676" style="dashed">
+    <tr><td><font point-size="12"><b>Datalog with stratified negation and aggregates (Soufflé)</b></font></td></tr>
+    <tr><td align="left">theory: finitely many rules of the form h ← b₁, …, bₙ, not c₁, …, not cₘ, with aggregates<br align="left"/>(count, sum, min, max over the facts matching a body); stratified: no predicate depends<br align="left"/>on its own negation or aggregate; plus input facts<br align="left"/>query: a fact q<br align="left"/>entailed: q is in the model computed stratum by stratum, each stratum the least model<br align="left"/>over the strata below; adding facts can remove consequences (non-monotone)<br align="left"/>guarantee: the computation stops if no rule creates new values; Soufflé's arithmetic<br align="left"/>functors and records create them, and then it may not stop<br align="left"/></td></tr>
+    <tr><td bgcolor="#e6e6e6" align="left">cslib: none<br align="left"/></td></tr></table>>];
+
   { rank=same; DL; GE; }
   { rank=same; FHORN; LEG; }
   DL [group=a]; PS [group=a];
@@ -89,6 +94,7 @@ digraph embeddings {
     label="   ofFirstOrder\l   empty background\l"];
   FOL -> HOL [color="#00795A", penwidth=1.5, style=solid, fontcolor="#00795A", weight=10,
     label="   HigherOrder.ofFirstOrder\l   symbols ↦ typed constants\l"];
+  DL -> SND [label="   a program without negation\l   is a stratified program\l"];
   FHORN -> DL [color="#00795A", penwidth=1.5, style=solid, weight=1, fontcolor="#00795A",
                label="   ofFinHorn\l   atom ↦ 0-ary predicate\l"];
   DL -> HORN [color="#00795A", penwidth=1.5, style=solid, weight=3, fontcolor="#00795A",

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2411pt" height="1298pt" viewBox="0.00 0.00 2410.50 1298.00">
+<svg xmlns="http://www.w3.org/2000/svg" width="2943pt" height="1298pt" viewBox="0.00 0.00 2942.50 1298.00">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1294)">
 <title>embeddings</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-1294 2406.5,-1294 2406.5,4 -4,4" />
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-1294 2938.5,-1294 2938.5,4 -4,4" />
 <g id="clust5" class="cluster">
 <title>cluster_legend</title>
 <path fill="none" stroke="#767676" d="M1207.5,-8C1207.5,-8 1541.5,-8 1541.5,-8 1547.5,-8 1553.5,-14 1553.5,-20 1553.5,-20 1553.5,-328 1553.5,-328 1553.5,-334 1547.5,-340 1541.5,-340 1541.5,-340 1207.5,-340 1207.5,-340 1201.5,-340 1195.5,-334 1195.5,-328 1195.5,-328 1195.5,-20 1195.5,-20 1195.5,-14 1201.5,-8 1207.5,-8" />
@@ -27,22 +27,22 @@
 
 <g id="node2" class="node">
 <title>HORN</title>
-<text text-anchor="start" x="2007" y="-720.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Propositional definite Horn programs</text>
-<text text-anchor="start" x="1870.5" y="-697.7" font-family="DejaVu Sans" font-size="11.00">theory: a set, possibly infinite, of clauses of the form a₁ ∧ … ∧ aₙ → a (n ≥ 0)</text>
-<text text-anchor="start" x="1870.5" y="-685.7" font-family="DejaVu Sans" font-size="11.00">query: an atom q</text>
-<text text-anchor="start" x="1870.5" y="-673.7" font-family="DejaVu Sans" font-size="11.00">entailed: every truth assignment to the atoms that makes every clause true also makes q true</text>
-<polygon fill="#d4edda" stroke="transparent" points="1865.5,-631.5 1865.5,-665.5 2401.5,-665.5 2401.5,-631.5 1865.5,-631.5" />
-<text text-anchor="start" x="1870.5" y="-651.7" font-family="DejaVu Sans" font-size="11.00">local: Propositional/Horn/Consequence.lean: entailmentSystem;</text>
-<text text-anchor="start" x="1870.5" y="-639.7" font-family="DejaVu Sans" font-size="11.00">entails_iff_derives</text>
-<polygon fill="none" stroke="#00795a" points="1864.5,-631 1864.5,-736 2402.5,-736 2402.5,-631 1864.5,-631" />
+<text text-anchor="start" x="2539" y="-720.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Propositional definite Horn programs</text>
+<text text-anchor="start" x="2402.5" y="-697.7" font-family="DejaVu Sans" font-size="11.00">theory: a set, possibly infinite, of clauses of the form a₁ ∧ … ∧ aₙ → a (n ≥ 0)</text>
+<text text-anchor="start" x="2402.5" y="-685.7" font-family="DejaVu Sans" font-size="11.00">query: an atom q</text>
+<text text-anchor="start" x="2402.5" y="-673.7" font-family="DejaVu Sans" font-size="11.00">entailed: every truth assignment to the atoms that makes every clause true also makes q true</text>
+<polygon fill="#d4edda" stroke="transparent" points="2397.5,-631.5 2397.5,-665.5 2933.5,-665.5 2933.5,-631.5 2397.5,-631.5" />
+<text text-anchor="start" x="2402.5" y="-651.7" font-family="DejaVu Sans" font-size="11.00">local: Propositional/Horn/Consequence.lean: entailmentSystem;</text>
+<text text-anchor="start" x="2402.5" y="-639.7" font-family="DejaVu Sans" font-size="11.00">entails_iff_derives</text>
+<polygon fill="none" stroke="#00795a" points="2396.5,-631 2396.5,-736 2934.5,-736 2934.5,-631 2396.5,-631" />
 </g>
 
-<g id="edge11" class="edge">
+<g id="edge12" class="edge">
 <title>DL-&gt;HORN</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M1164.08,-497.09C1358.35,-519.19 1620.94,-554.12 1849.5,-602 1884.94,-609.42 1922.45,-618.88 1958.19,-628.69" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="1957.81,-631.49 1966.27,-630.92 1959.3,-626.09 1957.81,-631.49" />
-<text text-anchor="start" x="1771.5" y="-579" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toHorn</text>
-<text text-anchor="start" x="1771.5" y="-568" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   grounding: all rule instances</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M1164.01,-477.9C1467.68,-491.63 1961.86,-524.59 2381.5,-602 2418.79,-608.88 2458.24,-618.51 2495.5,-628.72" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="2494.96,-631.47 2503.42,-630.9 2496.45,-626.07 2494.96,-631.47" />
+<text text-anchor="start" x="2260.5" y="-579" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toHorn</text>
+<text text-anchor="start" x="2260.5" y="-568" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   grounding: all rule instances</text>
 </g>
 
 <g id="node4" class="node">
@@ -86,6 +86,30 @@
 <text text-anchor="start" x="1221.5" y="-568" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   needs a constant</text>
 </g>
 
+<g id="node12" class="node">
+<title>SND</title>
+<text text-anchor="start" x="1920.5" y="-744.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Datalog with stratified negation and aggregates (Soufflé)</text>
+<text text-anchor="start" x="1870.5" y="-721.7" font-family="DejaVu Sans" font-size="11.00">theory: finitely many rules of the form h ← b₁, …, bₙ, not c₁, …, not cₘ, with aggregates</text>
+<text text-anchor="start" x="1870.5" y="-709.7" font-family="DejaVu Sans" font-size="11.00">(count, sum, min, max over the facts matching a body); stratified: no predicate depends</text>
+<text text-anchor="start" x="1870.5" y="-697.7" font-family="DejaVu Sans" font-size="11.00">on its own negation or aggregate; plus input facts</text>
+<text text-anchor="start" x="1870.5" y="-685.7" font-family="DejaVu Sans" font-size="11.00">query: a fact q</text>
+<text text-anchor="start" x="1870.5" y="-673.7" font-family="DejaVu Sans" font-size="11.00">entailed: q is in the model computed stratum by stratum, each stratum the least model</text>
+<text text-anchor="start" x="1870.5" y="-661.7" font-family="DejaVu Sans" font-size="11.00">over the strata below; adding facts can remove consequences (non-monotone)</text>
+<text text-anchor="start" x="1870.5" y="-649.7" font-family="DejaVu Sans" font-size="11.00">guarantee: the computation stops if no rule creates new values; Soufflé's arithmetic</text>
+<text text-anchor="start" x="1870.5" y="-637.7" font-family="DejaVu Sans" font-size="11.00">functors and records create them, and then it may not stop</text>
+<polygon fill="#e6e6e6" stroke="transparent" points="1865.5,-607.5 1865.5,-629.5 2366.5,-629.5 2366.5,-607.5 1865.5,-607.5" />
+<text text-anchor="start" x="1870.5" y="-615.7" font-family="DejaVu Sans" font-size="11.00">cslib: none</text>
+<polygon fill="none" stroke="#767676" stroke-dasharray="5,2" points="1864,-607 1864,-760 2367,-760 2367,-607 1864,-607" />
+</g>
+
+<g id="edge10" class="edge">
+<title>DL-&gt;SND</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M1164.09,-495.76C1358.51,-517.29 1621.26,-552.08 1849.5,-602 1854.1,-603.01 1858.75,-604.05 1863.41,-605.14" />
+<polygon fill="#555555" stroke="#555555" points="1862.86,-607.88 1871.29,-606.99 1864.15,-602.43 1862.86,-607.88" />
+<text text-anchor="start" x="1771.5" y="-579" font-family="DejaVu Sans" font-size="10.00">   a program without negation</text>
+<text text-anchor="start" x="1771.5" y="-568" font-family="DejaVu Sans" font-size="10.00">   is a stratified program</text>
+</g>
+
 <g id="node3" class="node">
 <title>FHORN</title>
 <text text-anchor="start" x="732.5" y="-213.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Finite propositional definite Horn programs</text>
@@ -100,7 +124,7 @@
 <polygon fill="none" stroke="#00795a" points="585,-99.5 585,-228.5 1174,-228.5 1174,-99.5 585,-99.5" />
 </g>
 
-<g id="edge10" class="edge">
+<g id="edge11" class="edge">
 <title>FHORN-&gt;DL</title>
 <path fill="none" stroke="#00795a" stroke-width="1.5" d="M879.5,-228.57C879.5,-271.61 879.5,-329.08 879.5,-376.76" />
 <polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="876.7,-376.93 879.5,-384.93 882.3,-376.93 876.7,-376.93" />
@@ -124,8 +148,8 @@
 <title>PS-&gt;HEF</title>
 <path fill="none" stroke="#00795a" stroke-width="1.5" d="M783.83,-742.21C746.65,-764.64 704.22,-790.24 667.32,-812.51" />
 <polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="665.42,-810.38 660.01,-816.91 668.31,-815.18 665.42,-810.38" />
-<text text-anchor="start" x="718.5" y="-794" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   ofFirstOrderHorn</text>
-<text text-anchor="start" x="718.5" y="-783" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   needs a closed term</text>
+<text text-anchor="start" x="717.5" y="-794" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   ofFirstOrderHorn</text>
+<text text-anchor="start" x="717.5" y="-783" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   needs a closed term</text>
 </g>
 
 <g id="node10" class="node">
@@ -247,7 +271,7 @@
 <text text-anchor="start" x="528.5" y="-1163" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   symbols ↦ typed constants</text>
 </g>
 
-<g id="node12" class="node">
+<g id="node13" class="node">
 <title>LEG</title>
 <text text-anchor="start" x="1206.5" y="-301.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Node: theories, queries, entailment.</text>
 <text text-anchor="start" x="1206.5" y="-290.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Arrow from A to B: embedding,</text>
@@ -284,5 +308,5 @@
 <text text-anchor="start" x="1206.5" y="-34.2" font-family="DejaVu Sans" font-size="11.00">Guarantees (termination, completeness of an algorithm) are</text>
 <text text-anchor="start" x="1206.5" y="-22.2" font-family="DejaVu Sans" font-size="11.00">per node and do not transfer along arrows.</text>
 </g>
-<line x1="4" x2="2398.5" y1="-986" y2="-986" stroke="#AD4500" stroke-width="1.5" stroke-dasharray="8,4" /><text x="2398.5" y="-991" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">no canonical model: a tool searches for a proof or a countermodel</text><text x="2398.5" y="-991" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="#AD4500">no canonical model: a tool searches for a proof or a countermodel</text><text x="2398.5" y="-973" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">canonical model: a tool constructs it</text><text x="2398.5" y="-973" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="#AD4500">canonical model: a tool constructs it</text></g>
+<line x1="4" x2="2930.5" y1="-986" y2="-986" stroke="#AD4500" stroke-width="1.5" stroke-dasharray="8,4" /><text x="2930.5" y="-991" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">no canonical model: a tool searches for a proof or a countermodel</text><text x="2930.5" y="-991" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="#AD4500">no canonical model: a tool searches for a proof or a countermodel</text><text x="2930.5" y="-973" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">canonical model: a tool constructs it</text><text x="2930.5" y="-973" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="#AD4500">canonical model: a tool constructs it</text></g>
 </svg>
