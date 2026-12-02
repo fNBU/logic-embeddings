@@ -2,25 +2,16 @@
 
 ## Where things are
 
-- The Lean work is in the submodule `cslib/`, branch `logic-embeddings` of `github.com/fNBU/cslib` (a fork of `leanprover/cslib`).
+- Notes repository: `/home/adam/Documents/computer-science-notes`, branch `logic-embeddings`. The Lean work is in the submodule `cslib/`, branch `review-fixes` (built on `local-embeddings`, `remaining-logics`, `logic-embeddings`, `horn-logics-coalgebra`, `horn-closure`). The submodule's remote `origin` is `/home/adam/src/cslib`; nothing has been pushed there, because the Lean plugin's guardrail blocks `git push` and needs Adam's confirmation.
 - Commands (`just` lists them): `just all` renders the diagrams and `arrows.html`; `just lean-build`, `just lean-lint`; `just lean-check` also fails on any `sorry`, which is expected to fail while the holes listed below exist.
 - Lean conventions: code wraps at 120 to 128 columns, comments and docstrings are not hard-wrapped, and the long-line linter is off in `cslib/lakefile.toml`. Run build tools under `nice -n19`.
 - Working method: the main session writes definitions and statements (with `sorry`), Sonnet agents fill the proofs in parallel, one file per agent, and the main session then runs the full build, `lake lint`, and `#print axioms` on the results before committing. Agents have several times found a statement to be false; a reported counterexample is an acceptable outcome and the statement is then corrected.
 - Framework files: `Cslib/Foundations/Logic/EntailmentSystem.lean` (`EntailmentSystem`, `ConservativeTranslation`, `Isomorphism`, `Agrees`), `Phrase.lean` and `LocalEmbedding.lean` (syntax signatures, templates, `LocalEmbedding`). One directory per logic under `Cslib/Logics/`: `Propositional/Horn`, `FunctionFreeHorn`, `FirstOrderHorn`, `Equational`, `HornEquality`, `ConstrainedHorn`, `FirstOrder` (plain and `Modulo`), `HigherOrder`.
-- Documents: `arrows.md` (the educational post, rendered to `arrows.html`), `diagrams/embeddings.dot` (the diagram; `plain_dot.py`, `boundary_line.py` and `arrow_tails.py` are its pipeline), `lean-definitions-review.md` (the adversarial review), `missing-logics-verification.md` (source check of the claims in the post), `README.md` (what exists).
+- Documents: `arrows.md` (the educational post, rendered to `arrows.html`), `diagrams/embeddings.dot` (the diagram; `plain_dot.py`, `boundary_line.py` and `arrow_tails.py` are its pipeline), `lean-definitions-review.md` (the adversarial review), `missing-logics-verification.md` (source check of the claims in the post), `NOTES.md` (older working notes).
 
 ## Review findings still to fix
 
 `lean-definitions-review.md` has 36 numbered findings; the numbers below are its. Each corrected definition gets its citation in its docstring. A definition change breaks the proofs that depend on it; the previous proofs are in git and usually adapt.
-
-### Constrained Horn clauses (24, 25, 27, 28, 29)
-
-- A clause head must be allowed to be a constraint formula, including `false` (query or goal clauses; Bjørner, Gurfinkel, McMillan, Rybalchenko, Definition 1).
-- Satisfiability of a clause set (existence of an interpretation of the predicates) must be defined, and related to the present entailment of a closed atom.
-- The background structure must be nonempty in `ConstrainedHorn.entailmentSystem` (it already is in `toModulo`).
-- Predicates get a fixed arity, as function-free Horn has (`arity : Pred → ℕ`, `WellFormed`, `language arity Const` with `Relations n := {p // arity p = n}`); `predicateLanguage` changes accordingly.
-- Queries should be able to name arbitrary elements of the background structure, not only those denoted by closed terms.
-- Function-free Horn → constrained Horn clauses still assumes a constant. With a nonempty background required, either keep that hypothesis or use the background `Option Const`.
 
 ### First-order logic modulo theories (26, 31, 32, 33)
 
