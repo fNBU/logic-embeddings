@@ -2,12 +2,12 @@
 
 ## Where things are
 
-- Notes repository: `/home/adam/Documents/computer-science-notes`, branch `logic-embeddings`. The Lean work is in the submodule `cslib/`, branch `review-fixes` (built on `local-embeddings`, `remaining-logics`, `logic-embeddings`, `horn-logics-coalgebra`, `horn-closure`). The submodule's remote `origin` is `/home/adam/src/cslib`; nothing has been pushed there, because the Lean plugin's guardrail blocks `git push` and needs Adam's confirmation.
+- The Lean work is in the submodule `cslib/`, branch `logic-embeddings` of `github.com/fNBU/cslib` (a fork of `leanprover/cslib`); locally the branch is `review-fixes`.
 - Commands (`just` lists them): `just all` renders the diagrams and `arrows.html`; `just lean-build`, `just lean-lint`; `just lean-check` also fails on any `sorry`, which is expected to fail while the holes listed below exist.
 - Lean conventions: code wraps at 120 to 128 columns, comments and docstrings are not hard-wrapped, and the long-line linter is off in `cslib/lakefile.toml`. Run build tools under `nice -n19`.
 - Working method: the main session writes definitions and statements (with `sorry`), Sonnet agents fill the proofs in parallel, one file per agent, and the main session then runs the full build, `lake lint`, and `#print axioms` on the results before committing. Agents have several times found a statement to be false; a reported counterexample is an acceptable outcome and the statement is then corrected.
 - Framework files: `Cslib/Foundations/Logic/EntailmentSystem.lean` (`EntailmentSystem`, `ConservativeTranslation`, `Isomorphism`, `Agrees`), `Phrase.lean` and `LocalEmbedding.lean` (syntax signatures, templates, `LocalEmbedding`). One directory per logic under `Cslib/Logics/`: `Propositional/Horn`, `FunctionFreeHorn`, `FirstOrderHorn`, `Equational`, `HornEquality`, `ConstrainedHorn`, `FirstOrder` (plain and `Modulo`), `HigherOrder`.
-- Documents: `arrows.md` (the educational post, rendered to `arrows.html`), `diagrams/embeddings.dot` (the diagram; `plain_dot.py`, `boundary_line.py` and `arrow_tails.py` are its pipeline), `lean-definitions-review.md` (the adversarial review), `missing-logics-verification.md` (source check of the claims in the post), `NOTES.md` (older working notes).
+- Documents: `arrows.md` (the educational post, rendered to `arrows.html`), `diagrams/embeddings.dot` (the diagram; `plain_dot.py`, `boundary_line.py` and `arrow_tails.py` are its pipeline), `lean-definitions-review.md` (the adversarial review), `missing-logics-verification.md` (source check of the claims in the post), `README.md` (what exists).
 
 ## Review findings still to fix
 
