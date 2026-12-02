@@ -107,12 +107,12 @@
 <title>FHORN</title>
 <text text-anchor="start" x="753" y="-91.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Finite propositional definite Horn</text>
 <text text-anchor="start" x="832.5" y="-79.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">programs</text>
-<text text-anchor="start" x="593" y="-57.2" font-family="DejaVu Sans" font-size="11.00">theory: a finite set of clauses of the form a₁ ∧ … ∧ aₙ → a (n ≥ 0)</text>
-<text text-anchor="start" x="593" y="-45.2" font-family="DejaVu Sans" font-size="11.00">query: an atom q, whether or not it occurs in the clauses</text>
-<text text-anchor="start" x="593" y="-33.2" font-family="DejaVu Sans" font-size="11.00">entailed: every truth assignment to the atoms that makes every clause true also makes q true</text>
-<text text-anchor="start" x="593" y="-21.2" font-family="DejaVu Sans" font-size="11.00">guarantee: start from the clauses with n = 0 and repeatedly add the RHS ("head") of every clause</text>
-<text text-anchor="start" x="593" y="-9.2" font-family="DejaVu Sans" font-size="11.00">whose body atoms are all added; this stops, and the added atoms are exactly the entailed ones</text>
-<polygon fill="none" stroke="#333333" points="586.5,0 586.5,-106 1143.5,-106 1143.5,0 586.5,0" />
+<text text-anchor="start" x="577" y="-57.2" font-family="DejaVu Sans" font-size="11.00">theory: a finite set of clauses of the form a₁ ∧ … ∧ aₙ → a (n ≥ 0)</text>
+<text text-anchor="start" x="577" y="-45.2" font-family="DejaVu Sans" font-size="11.00">query: an atom q, whether or not it occurs in the clauses</text>
+<text text-anchor="start" x="577" y="-33.2" font-family="DejaVu Sans" font-size="11.00">entailed: every truth assignment to the atoms that makes every clause true also makes q true</text>
+<text text-anchor="start" x="577" y="-21.2" font-family="DejaVu Sans" font-size="11.00">guarantee: start from the clauses with n = 0 and repeatedly add the RHS ("head") of every clause</text>
+<text text-anchor="start" x="577" y="-9.2" font-family="DejaVu Sans" font-size="11.00">whose LHS ("body") atoms are all added; this stops, and the added atoms are exactly the entailed ones</text>
+<polygon fill="none" stroke="#333333" points="570.5,0 570.5,-106 1159.5,-106 1159.5,0 570.5,0" />
 </g>
 
 <g id="edge12" class="edge">
