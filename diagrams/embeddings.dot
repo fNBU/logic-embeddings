@@ -98,7 +98,7 @@ digraph embeddings {
   FHORN -> DL [color="#00795A:invis:#00795A", class="no-reverse", penwidth=1.5, style=solid, weight=1, fontcolor="#00795A",
                label="   ofFinHorn\l   atom ↦ 0-ary predicate\l   local: localOfHorn\l"];
   DL -> HORN [color="#00795A", penwidth=1.5, style=solid, weight=3, fontcolor="#00795A",
-              label="   toHorn\l   grounding: all rule instances\l   proved not local (Horn.isEmpty_localEmbedding_functionFree)\l"];
+              label="   toHorn\l   grounding: all rule instances\l   no local embedding between these presentations\l   (Horn.isEmpty_localEmbedding_functionFree; see README)\l"];
 
   subgraph cluster_legend {
     label="Legend"; labelloc=b; labeljust=l; fontname="DejaVu Sans"; fontsize=11; color="#767676"; style=rounded;

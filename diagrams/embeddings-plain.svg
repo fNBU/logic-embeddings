@@ -36,10 +36,12 @@
 <title>DL-&gt;HORN</title>
 <path fill="none" stroke="#333333" stroke-width="1.5" d="M669.81,-288.08C655.96,-293.01 642.24,-298.01 629,-303 539.34,-336.76 438.94,-379.27 367,-410.58" />
 <polygon fill="#333333" stroke="#333333" stroke-width="1.5" points="365.46,-408.19 359.25,-413.96 367.7,-413.33 365.46,-408.19" />
-<text text-anchor="start" x="629" y="-350" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   grounding: all rule</text>
-<text text-anchor="start" x="629" y="-339" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   instances</text>
-<text text-anchor="start" x="629" y="-328" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   proved not local</text>
-<text text-anchor="start" x="629" y="-317" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   (Horn.isEmpty_localEmbedding_functionFree)</text>
+<text text-anchor="start" x="629" y="-361" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   grounding: all rule</text>
+<text text-anchor="start" x="629" y="-350" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   instances</text>
+<text text-anchor="start" x="629" y="-339" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   no local embedding between</text>
+<text text-anchor="start" x="629" y="-328" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   these presentations</text>
+<text text-anchor="start" x="629" y="-317" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   (Horn.isEmpty_localEmbedding_functionFree;</text>
+<text text-anchor="start" x="629" y="-306" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   see README)</text>
 </g>
 
 <g id="node4" class="node">

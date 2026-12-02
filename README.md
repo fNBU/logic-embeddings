@@ -25,6 +25,42 @@ Know when to reach for each automated-reasoning tool (Datalog engines, Prolog, e
 - Pipeline: `just diagrams` runs dot → `boundary_line.py` (the horizontal line) → `arrow_tails.py` (hooked tails) → SVG, and rasterises the PNG from that SVG. `just plain` first runs `plain_dot.py`, which drops coverage rows, Lean names on arrows and the colour legend, and re-lays the diagram out narrower.
 - Naming: no "Datalog" in file, module or namespace names (possible trademark); "e.g. Datalog" in docstrings and node titles is fine.
 
+## What the local-embedding results say, and what they do not
+
+All results are in `cslib/Cslib/Logics/Arrows/`, one file per statement, about the presentations in each logic's `Local.lean`.
+
+### What "local" is relative to
+
+A `LocalEmbedding A B` translates each constructor of the presentation `A` into a fixed template of the presentation `B` (Felleisen's macro-expressibility), and a theory one sentence at a time. Whether a local embedding exists therefore depends on the presentations: which sorts there are, which constructors, which sort sentences and queries have. Every statement "no local embedding goes from A to B" means: no local embedding exists between *these presentations* of A and B. It does not say that no constructor-by-constructor translation exists for any other syntax of the same logics; a different choice of constructors could admit one. Several presentation choices were made so that the arrows can be local and so that the non-existence results are not artefacts of the sorts:
+
+- every logic has distinct sentence and query sorts (equational, first-order, modulo and higher-order logic have a sentence sort `axiom` wrapping an equation or formula); with one shared sort, "no local embedding" would follow from the sorts alone;
+- variables in queries are read universally, as in first-order logic: in function-free Horn programs they range over the constants and one element named by no constant (`Option Const`); in Horn programs with function symbols each query variable is a fresh constant.
+
+Two properties of `LocalEmbedding` limit what the non-existence results mean. The templates may treat different symbols differently (the condition that they treat them alike, `Translation.Uniform`, is not yet defined), which makes non-existence harder to prove, not easier. And many non-existence proofs rest on one shallow observation each, stated below; they separate the presentations, and how much they say about the logics is a judgement the reader should make from the argument.
+
+### Arrows proved local
+
+All ten arrows of the diagram other than grounding. Hypotheses beyond the presentations' parameters:
+
+- first-order → higher-order (`HigherOrder.localOfFirstOrder`): only for `L : Language.{0, 0}` and `Var : Type` with `[Countable Var]`. The higher-order presentation takes its domains in `Type 0` (for larger universes the statement is false: a theory can have a model in `Type 1` and none in `Type 0`), and names variables by `ℕ`.
+- function-free Horn → constrained Horn (`ConstrainedHorn.localOfFunctionFree`): the background structure is `Option Const`, constants denoting `some c`; with the background `Const` the query readings differ.
+- function-free Horn → Horn with function symbols, and → constrained Horn: the source theories are safe (every head variable occurs in the body); the proofs use it.
+
+### No local embedding goes back
+
+Each statement is `IsEmpty (LocalEmbedding A B)` for the presentations, under the hypotheses listed, with the argument in one line.
+
+- function-free Horn → finite propositional Horn (`Horn.isEmpty_localEmbedding_functionFree_fin`), and → propositional Horn (`Horn.isEmpty_localEmbedding_functionFree`): needs a predicate of positive arity, two distinct constants, a variable. The rule `p(b) :- p(x)` would have to translate to both `p(a) → p(b)` and `p(b) → p(a)`. This is the statement behind "grounding is not local": it excludes every local translation between these presentations, not only grounding; it does not exclude a translation into a propositional presentation with other constructors.
+- Horn with function symbols → function-free Horn (`FunctionFreeHorn.isEmpty_localEmbedding_firstOrderHorn`): needs a variable, a function symbol of positive arity, a relation symbol of positive arity. Function-free terms have no constructor with arguments, so `f(f(x))` and `f(x)` translate alike.
+- constrained Horn → function-free Horn (`FunctionFreeHorn.isEmpty_localEmbedding_constrainedHorn`): needs a predicate and a variable. The template of implication is a hole or ignores its holes, so a true and a false constraint translate alike.
+- Horn with equality → equational theories (`Equational.isEmpty_localEmbedding_hornEquality`): needs a relation symbol and a variable. The template of a one-body rule depends only on its head or only on its body.
+- Horn with equality → Horn with function symbols (`FirstOrderHorn.isEmpty_localEmbedding_hornEquality`): needs a term. The empty theory entails `t = t`; the empty Horn program entails nothing. This uses reflexivity only, not the congruence of equality.
+- first-order → Horn with equality (`HornEquality.isEmpty_localEmbedding_firstOrder`), no hypotheses; and → Horn with function symbols, by composition. Queries are atoms, and an atom template cannot express implication.
+- modulo theories → constrained Horn (`ConstrainedHorn.isEmpty_localEmbedding_modulo`), no hypotheses. Same argument.
+- higher-order → first-order (`FirstOrderLogic.isEmpty_localEmbedding_higherOrder`), no hypotheses. Local embeddings reflect compactness; the first-order presentation is compact (Łoś's theorem, proved in the file), higher-order logic with standard semantics is not.
+
+Not proved: equational theories → ground equations (`Equational_isEmpty_localEmbedding_ground.lean`, `sorry`; the congruence-closure part is proved). Not possible: first-order → modulo theories with an empty background, since the identity on constructors is a local embedding back.
+
 ## Lean framework (`Cslib/Foundations/Logic/`)
 
 - `EntailmentSystem.lean`: an `EntailmentSystem` is a type of theories, a type of queries and a relation `Entails`, with no structural laws required. A `ConservativeTranslation A B` is a pair of maps with `B.Entails (onTheory T) (onQuery q) ↔ A.Entails T q`, with `refl` and `trans`. `Agrees` says two translations give theories with the same consequences and queries with the same entailing theories; it is the sense in which a triangle of arrows commutes. `Isomorphism` is a pair of bijections preserving and reflecting entailment.

@@ -41,9 +41,10 @@
 <title>DL-&gt;HORN</title>
 <path fill="none" stroke="#00795a" stroke-width="1.5" d="M1164.06,-492.17C1468.04,-509.59 1962.72,-549.17 2381.5,-635 2417.32,-642.34 2455.24,-651.85 2491.3,-661.73" />
 <polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="2490.99,-664.55 2499.45,-663.98 2492.48,-659.16 2490.99,-664.55" />
-<text text-anchor="start" x="2301.5" y="-606.5" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toHorn</text>
-<text text-anchor="start" x="2301.5" y="-595.5" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   grounding: all rule instances</text>
-<text text-anchor="start" x="2301.5" y="-584.5" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   proved not local (Horn.isEmpty_localEmbedding_functionFree)</text>
+<text text-anchor="start" x="2301.5" y="-612" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toHorn</text>
+<text text-anchor="start" x="2301.5" y="-601" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   grounding: all rule instances</text>
+<text text-anchor="start" x="2301.5" y="-590" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   no local embedding between these presentations</text>
+<text text-anchor="start" x="2301.5" y="-579" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   (Horn.isEmpty_localEmbedding_functionFree; see README)</text>
 </g>
 
 <g id="node4" class="node">
