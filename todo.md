@@ -48,15 +48,14 @@ A `ConservativeTranslation` may translate a theory by any function, so one exist
 
 Worked pattern, done once for ground equations → equational theories in `Cslib/Logics/Equational/Local.lean`: (1) present the logic as a `SyntacticLogic`; (2) prove the presentation isomorphic to the existing entailment system of the node; (3) give the `LocalEmbedding`; (4) prove that it agrees with the existing translation through the isomorphisms.
 
-Presentations are in each logic's `Local.lean`; each arrow and each non-existence statement has a file in `Cslib/Logics/Arrows/`. All nine arrows are proved local. Proved that no local embedding goes back: function-free Horn → finite propositional Horn, Horn with function symbols → function-free Horn, Horn with equality → Horn with function symbols, first-order → Horn with equality (and → Horn with function symbols), higher-order → first-order.
+Presentations are in each logic's `Local.lean`; each arrow and each non-existence statement has a file in `Cslib/Logics/Arrows/`. All nine arrows are proved local. Proved that no local embedding goes back along eight of them: all except ground equations → equational theories. Grounding (function-free Horn → propositional Horn) is proved not local. The first-order and modulo presentations are related to the existing systems for infinite `Var`.
 
 Still to do:
 
-- No local embedding from equational theories to ground equations (`Equational_isEmpty_localEmbedding_ground.lean`, `sorry`). Needs a congruence-closure lemma and a model construction for ground equations; an agent estimated several hundred lines and found the facts listed in the file's history (commit after d6f10e12).
-- Grounding is not local: function-free Horn → propositional Horn (`Horn_isEmpty_localEmbedding_functionFree.lean`, `sorry`); the proof for finite propositional Horn says it does not use finiteness.
-- Reverse statements not yet stated: constrained Horn → function-free Horn, Horn with equality → equational theories, modulo theories → constrained Horn, modulo theories → first-order.
+- No local embedding from equational theories to ground equations (`Equational_isEmpty_localEmbedding_ground.lean`, `sorry`). Needs a congruence-closure lemma and a model construction for ground equations; the congruence closure of one ground equation, its quotient model and `Congruence.subterm_of_entails` are proved in the file; the shape analysis of the equation template (two-hole contexts, and the cases term ↦ equation or axiom) remains.
+- No hooked tail is possible on first-order → modulo theories with an empty background: the identity is a local embedding back.
 - First-order → higher-order is proved only for domains in `Type 0` and countably many variable names, because the higher-order presentation fixes the domain universe and names variables by `ℕ`.
-- The presentations of first-order logic and modulo theories are not yet related to the existing entailment systems (`ofFirstOrder`, `ofModulo` are `sorry`): de Bruijn versus named variables. The constrained Horn presentation has no constant for elements of `D`, so it is not related to queries over `L[[D]]`.
+- The constrained Horn presentation has no constant for elements of `D`, so it is not related to queries over `L[[D]]`.
 - Query semantics, now settled: in function-free Horn query variables range over `Option Const`; in Horn with function symbols each query variable is a fresh constant; first-order, modulo and higher-order logic have a sentence sort `axiom`, so that sentence and query sorts differ in every logic.
 
 Design holes:

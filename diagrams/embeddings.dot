@@ -70,7 +70,7 @@ digraph embeddings {
 
   DL -> PS [color="#00795A:invis:#00795A", class="no-reverse", penwidth=1.5, style=solid, fontcolor="#00795A",
             label="   toFirstOrderHorn\l   constants ↦ 0-ary functions; needs a constant\l   local: localOfFunctionFree, no constant needed\l"];
-  DL -> CHC [color="#00795A:invis:#00795A", penwidth=1.5, style=solid, fontcolor="#00795A",
+  DL -> CHC [color="#00795A:invis:#00795A", class="no-reverse", penwidth=1.5, style=solid, fontcolor="#00795A",
     label="   toConstrainedHorn\l   needs a constant\l   local: localOfFunctionFree, background Option Const,\l   no constant needed\l"];
   // A double line marks an arrow proved to be a local embedding (Cslib.Logic.LocalEmbedding).
   // An edge with class="no-reverse" is one for which it is also proved that no local embedding goes
@@ -79,7 +79,7 @@ digraph embeddings {
     label="   localOfGround\l"];
   PS -> HEF [color="#00795A:invis:#00795A", class="no-reverse", penwidth=1.5, style=solid, fontcolor="#00795A",
     label="   ofFirstOrderHorn\l   needs a closed term\l   local: localOfFirstOrderHorn\l"];
-  EQ -> HEF [color="#00795A:invis:#00795A", penwidth=1.5, style=solid, fontcolor="#00795A",
+  EQ -> HEF [color="#00795A:invis:#00795A", class="no-reverse", penwidth=1.5, style=solid, fontcolor="#00795A",
     label="   ofEquational\l   equation ↦ rule with no body\l   local: localOfEquational\l"];
   // An arrow that is the composition of two drawn arrows is not drawn:
   // DL -> FOL = DL -> PS -> FOL (toFirstOrderHorn_trans_toFirstOrder_agrees),
@@ -88,7 +88,7 @@ digraph embeddings {
   // Edges that cross the canonical-model boundary span two ranks, leaving room for the line drawn by boundary_line.py.
   HEF -> FOL [color="#00795A:invis:#00795A", class="no-reverse", penwidth=1.5, style=solid, fontcolor="#00795A", minlen=2,
     label="   HornEquality.toFirstOrder\l   rules ↦ ∀-closed implications\l   local: localOfHornEquality\l"];
-  CHC -> SMT [color="#00795A:invis:#00795A", penwidth=1.5, style=solid, fontcolor="#00795A", weight=0.3, minlen=2,
+  CHC -> SMT [color="#00795A:invis:#00795A", class="no-reverse", penwidth=1.5, style=solid, fontcolor="#00795A", weight=0.3, minlen=2,
     label="   toModulo\l   background: structures isomorphic to D\l   local: localOfConstrainedHorn\l"];
   FOL -> SMT [color="#00795A:invis:#00795A", penwidth=1.5, style=solid, fontcolor="#00795A", weight=10,
     label="   ofFirstOrder\l   empty background\l   local: localOfFirstOrder\l"];
@@ -98,7 +98,7 @@ digraph embeddings {
   FHORN -> DL [color="#00795A:invis:#00795A", class="no-reverse", penwidth=1.5, style=solid, weight=1, fontcolor="#00795A",
                label="   ofFinHorn\l   atom ↦ 0-ary predicate\l   local: localOfHorn\l"];
   DL -> HORN [color="#00795A", penwidth=1.5, style=solid, weight=3, fontcolor="#00795A",
-              label="   toHorn\l   grounding: all rule instances\l"];
+              label="   toHorn\l   grounding: all rule instances\l   proved not local (Horn.isEmpty_localEmbedding_functionFree)\l"];
 
   subgraph cluster_legend {
     label="Legend"; labelloc=b; labeljust=l; fontname="DejaVu Sans"; fontsize=11; color="#767676"; style=rounded;

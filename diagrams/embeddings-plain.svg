@@ -34,10 +34,12 @@
 
 <g id="edge14" class="edge">
 <title>DL-&gt;HORN</title>
-<path fill="none" stroke="#333333" stroke-width="1.5" d="M698.98,-288.07C597.3,-327.31 469.94,-376.46 380.3,-411.05" />
-<polygon fill="#333333" stroke="#333333" stroke-width="1.5" points="379.29,-408.44 372.83,-413.93 381.31,-413.66 379.29,-408.44" />
-<text text-anchor="start" x="655" y="-339" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   grounding: all rule</text>
-<text text-anchor="start" x="655" y="-328" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   instances</text>
+<path fill="none" stroke="#333333" stroke-width="1.5" d="M669.81,-288.08C655.96,-293.01 642.24,-298.01 629,-303 539.34,-336.76 438.94,-379.27 367,-410.58" />
+<polygon fill="#333333" stroke="#333333" stroke-width="1.5" points="365.46,-408.19 359.25,-413.96 367.7,-413.33 365.46,-408.19" />
+<text text-anchor="start" x="629" y="-350" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   grounding: all rule</text>
+<text text-anchor="start" x="629" y="-339" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   instances</text>
+<text text-anchor="start" x="629" y="-328" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   proved not local</text>
+<text text-anchor="start" x="629" y="-317" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   (Horn.isEmpty_localEmbedding_functionFree)</text>
 </g>
 
 <g id="node4" class="node">
@@ -75,7 +77,7 @@
 <polygon fill="none" stroke="#333333" points="1192.5,-413.5 1192.5,-496.5 1809.5,-496.5 1809.5,-413.5 1192.5,-413.5" />
 </g>
 
-<g id="edge4" class="edge">
+<g id="edge4" class="edge no-reverse">
 <title>DL-&gt;CHC</title>
 <path fill="none" stroke="#333333" stroke-width="1.5" d="M1042.84,-286.19C1150.92,-325.27 1286.19,-374.19 1381.77,-408.76" />
 <path fill="none" stroke="transparent" stroke-width="1.5" d="M1042.16,-288.07C1150.24,-327.15 1285.51,-376.07 1381.09,-410.64" />
@@ -86,7 +88,7 @@
 <text text-anchor="start" x="1258" y="-333.5" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   localOfFunctionFree,</text>
 <text text-anchor="start" x="1258" y="-322.5" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   background Option Const,</text>
 <text text-anchor="start" x="1258" y="-311.5" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   no constant needed</text>
-</g>
+<line x1="1043.4" y1="-286.394" x2="1049.42" y2="-288.57" stroke="white" stroke-width="4" /><line x1="1042.04" y1="-290.154" x2="1048.06" y2="-292.33" stroke="white" stroke-width="4" /><path d="M1049.42,-288.57 C1043.79,-286.535 1046.85,-278.071 1052.48,-280.107" fill="none" stroke="#333333" stroke-width="1.5" /></g>
 
 <g id="node12" class="node">
 <title>SND</title>
@@ -200,7 +202,7 @@
 <polygon fill="none" stroke="#333333" points="1205,-1344 1205,-1426 1829,-1426 1829,-1344 1205,-1344" />
 </g>
 
-<g id="edge9" class="edge">
+<g id="edge9" class="edge no-reverse">
 <title>CHC-&gt;SMT</title>
 <path fill="none" stroke="#333333" stroke-width="1.5" d="M1503.7,-496.74C1506.3,-647.43 1515.36,-1172.64 1518.16,-1335.46" />
 <path fill="none" stroke="transparent" stroke-width="1.5" d="M1501.7,-496.77C1504.3,-647.47 1513.36,-1172.68 1516.16,-1335.49" />
@@ -210,7 +212,7 @@
 <text text-anchor="start" x="1511" y="-1054.5" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   isomorphic to D</text>
 <text text-anchor="start" x="1511" y="-1043.5" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   local:</text>
 <text text-anchor="start" x="1511" y="-1032.5" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   localOfConstrainedHorn</text>
-</g>
+<line x1="1503.71" y1="-497.34" x2="1503.82" y2="-503.739" stroke="white" stroke-width="4" /><line x1="1499.71" y1="-497.41" x2="1499.82" y2="-503.809" stroke="white" stroke-width="4" /><path d="M1503.82,-503.739 C1503.72,-497.755 1512.72,-497.6 1512.82,-503.584" fill="none" stroke="#333333" stroke-width="1.5" /></g>
 
 <g id="node7" class="node">
 <title>EQ</title>
@@ -230,7 +232,7 @@
 <text text-anchor="middle" x="766" y="-842" font-family="DejaVu Sans" font-size="10.00" fill="#333333"> </text>
 </g>
 
-<g id="edge7" class="edge">
+<g id="edge7" class="edge no-reverse">
 <title>EQ-&gt;HEF</title>
 <path fill="none" stroke="#333333" stroke-width="1.5" d="M803.21,-945.85C822.01,-963.15 844.97,-984.28 865.21,-1002.9" />
 <path fill="none" stroke="transparent" stroke-width="1.5" d="M801.85,-947.32C820.65,-964.62 843.62,-985.75 863.86,-1004.37" />
@@ -239,7 +241,7 @@
 <text text-anchor="start" x="852" y="-987" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   equation ↦ rule with no</text>
 <text text-anchor="start" x="852" y="-976" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   body</text>
 <text text-anchor="start" x="852" y="-965" font-family="DejaVu Sans" font-size="10.00" fill="#333333">   local: localOfEquational</text>
-</g>
+<line x1="803.652" y1="-946.256" x2="808.361" y2="-950.59" stroke="white" stroke-width="4" /><line x1="800.942" y1="-949.206" x2="805.652" y2="-953.539" stroke="white" stroke-width="4" /><path d="M808.361,-950.59 C803.957,-946.537 810.051,-939.915 814.455,-943.967" fill="none" stroke="#333333" stroke-width="1.5" /></g>
 
 <g id="node9" class="node">
 <title>FOL</title>
