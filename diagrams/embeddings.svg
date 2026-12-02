@@ -1,284 +1,288 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1656pt" height="1272pt" viewBox="0.00 0.00 1656.00 1272.00">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1268)">
+<svg xmlns="http://www.w3.org/2000/svg" width="2411pt" height="1298pt" viewBox="0.00 0.00 2410.50 1298.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 1294)">
 <title>embeddings</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-1268 1652,-1268 1652,4 -4,4" />
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-1294 2406.5,-1294 2406.5,4 -4,4" />
 <g id="clust5" class="cluster">
 <title>cluster_legend</title>
-<path fill="none" stroke="#767676" d="M848.5,-8C848.5,-8 1182.5,-8 1182.5,-8 1188.5,-8 1194.5,-14 1194.5,-20 1194.5,-20 1194.5,-328 1194.5,-328 1194.5,-334 1188.5,-340 1182.5,-340 1182.5,-340 848.5,-340 848.5,-340 842.5,-340 836.5,-334 836.5,-328 836.5,-328 836.5,-20 836.5,-20 836.5,-14 842.5,-8 848.5,-8" />
-<text text-anchor="middle" x="864.5" y="-327.2" font-family="DejaVu Sans" font-size="11.00">Legend</text>
+<path fill="none" stroke="#767676" d="M1185.5,-8C1185.5,-8 1519.5,-8 1519.5,-8 1525.5,-8 1531.5,-14 1531.5,-20 1531.5,-20 1531.5,-328 1531.5,-328 1531.5,-334 1525.5,-340 1519.5,-340 1519.5,-340 1185.5,-340 1185.5,-340 1179.5,-340 1173.5,-334 1173.5,-328 1173.5,-328 1173.5,-20 1173.5,-20 1173.5,-14 1179.5,-8 1185.5,-8" />
+<text text-anchor="middle" x="1201.5" y="-327.2" font-family="DejaVu Sans" font-size="11.00">Legend</text>
 </g>
 
 <g id="node1" class="node">
 <title>DL</title>
-<text text-anchor="start" x="481" y="-509.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Function-free Horn programs (e.g. Datalog)</text>
-<text text-anchor="start" x="420.5" y="-486.7" font-family="DejaVu Sans" font-size="11.00">theory: safe rules h ← b₁,…,bₙ and input facts; predicates have fixed arities</text>
-<text text-anchor="start" x="420.5" y="-474.7" font-family="DejaVu Sans" font-size="11.00">query: a fact p(c₁,…,cₙ)</text>
-<text text-anchor="start" x="420.5" y="-462.7" font-family="DejaVu Sans" font-size="11.00">entailed: true in every model of the rules that contains the input facts</text>
-<polygon fill="#d4edda" stroke="transparent" points="415.5,-396.5 415.5,-454.5 841.5,-454.5 841.5,-396.5 415.5,-396.5" />
-<text text-anchor="start" x="420.5" y="-440.7" font-family="DejaVu Sans" font-size="11.00">local: FunctionFreeHorn/Consequence.lean: entailmentSystem;</text>
-<text text-anchor="start" x="420.5" y="-428.7" font-family="DejaVu Sans" font-size="11.00">entails_iff_derives</text>
-<text text-anchor="start" x="420.5" y="-416.7" font-family="DejaVu Sans" font-size="11.00">guarantee: safe programs, eval terminates and = entailment</text>
-<text text-anchor="start" x="420.5" y="-404.7" font-family="DejaVu Sans" font-size="11.00">(Basic.lean mem_eval_iff; SemiNaive.lean)</text>
-<polygon fill="none" stroke="#00795a" points="414.5,-396 414.5,-525 842.5,-525 842.5,-396 414.5,-396" />
+<text text-anchor="start" x="732.5" y="-534.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Function-free Horn programs (e.g. Datalog)</text>
+<text text-anchor="start" x="601.5" y="-511.7" font-family="DejaVu Sans" font-size="11.00">theory: finitely many rules of the form h ← b₁, …, bₙ, where h and the bᵢ are atoms p(t₁, …, tₖ)</text>
+<text text-anchor="start" x="601.5" y="-499.7" font-family="DejaVu Sans" font-size="11.00">with each tᵢ a variable or a constant, every variable of h occurs in some bᵢ, and each p has a fixed k;</text>
+<text text-anchor="start" x="601.5" y="-487.7" font-family="DejaVu Sans" font-size="11.00">plus finitely many input facts p(c₁, …, cₖ) whose predicates head no rule</text>
+<text text-anchor="start" x="601.5" y="-475.7" font-family="DejaVu Sans" font-size="11.00">query: a fact q = p(c₁, …, cₖ)</text>
+<text text-anchor="start" x="601.5" y="-463.7" font-family="DejaVu Sans" font-size="11.00">entailed: every set of facts that contains the input facts and is closed under the rules contains q</text>
+<text text-anchor="start" x="601.5" y="-451.7" font-family="DejaVu Sans" font-size="11.00">guarantee: grounding the rules over the constants that occur and then adding facts as above</text>
+<text text-anchor="start" x="601.5" y="-439.7" font-family="DejaVu Sans" font-size="11.00">stops, and the added facts are exactly the entailed ones</text>
+<polygon fill="#d4edda" stroke="transparent" points="596.5,-385.5 596.5,-431.5 1163.5,-431.5 1163.5,-385.5 596.5,-385.5" />
+<text text-anchor="start" x="601.5" y="-417.7" font-family="DejaVu Sans" font-size="11.00">local: FunctionFreeHorn/Consequence.lean: entailmentSystem;</text>
+<text text-anchor="start" x="601.5" y="-405.7" font-family="DejaVu Sans" font-size="11.00">entails_iff_derives</text>
+<text text-anchor="start" x="601.5" y="-393.7" font-family="DejaVu Sans" font-size="11.00">guarantee proved: Basic.lean mem_eval_iff; SemiNaive.lean</text>
+<polygon fill="none" stroke="#00795a" points="595,-385 595,-550 1164,-550 1164,-385 595,-385" />
 </g>
 
 <g id="node2" class="node">
 <title>HORN</title>
-<text text-anchor="start" x="1340.5" y="-706.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Propositional definite Horn programs</text>
-<text text-anchor="start" x="1291.5" y="-683.7" font-family="DejaVu Sans" font-size="11.00">theory: a set of clauses a₁ ∧ … ∧ aₙ → a</text>
-<text text-anchor="start" x="1291.5" y="-671.7" font-family="DejaVu Sans" font-size="11.00">query: an atom a</text>
-<text text-anchor="start" x="1291.5" y="-659.7" font-family="DejaVu Sans" font-size="11.00">entailed: true in every truth assignment satisfying the clauses</text>
-<polygon fill="#d4edda" stroke="transparent" points="1286.5,-617.5 1286.5,-651.5 1647.5,-651.5 1647.5,-617.5 1286.5,-617.5" />
-<text text-anchor="start" x="1291.5" y="-637.7" font-family="DejaVu Sans" font-size="11.00">local: Propositional/Horn/Consequence.lean: entailmentSystem;</text>
-<text text-anchor="start" x="1291.5" y="-625.7" font-family="DejaVu Sans" font-size="11.00">entails_iff_derives</text>
-<polygon fill="none" stroke="#00795a" points="1285,-617 1285,-722 1648,-722 1648,-617 1285,-617" />
+<text text-anchor="start" x="2007" y="-720.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Propositional definite Horn programs</text>
+<text text-anchor="start" x="1870.5" y="-697.7" font-family="DejaVu Sans" font-size="11.00">theory: a set, possibly infinite, of clauses of the form a₁ ∧ … ∧ aₙ → a (n ≥ 0)</text>
+<text text-anchor="start" x="1870.5" y="-685.7" font-family="DejaVu Sans" font-size="11.00">query: an atom q</text>
+<text text-anchor="start" x="1870.5" y="-673.7" font-family="DejaVu Sans" font-size="11.00">entailed: every truth assignment to the atoms that makes every clause true also makes q true</text>
+<polygon fill="#d4edda" stroke="transparent" points="1865.5,-631.5 1865.5,-665.5 2401.5,-665.5 2401.5,-631.5 1865.5,-631.5" />
+<text text-anchor="start" x="1870.5" y="-651.7" font-family="DejaVu Sans" font-size="11.00">local: Propositional/Horn/Consequence.lean: entailmentSystem;</text>
+<text text-anchor="start" x="1870.5" y="-639.7" font-family="DejaVu Sans" font-size="11.00">entails_iff_derives</text>
+<polygon fill="none" stroke="#00795a" points="1864.5,-631 1864.5,-736 2402.5,-736 2402.5,-631 1864.5,-631" />
 </g>
 
 <g id="edge11" class="edge">
 <title>DL-&gt;HORN</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M842.86,-492.97C968.87,-514.13 1130.43,-545.88 1270.5,-588 1294.68,-595.27 1319.99,-604.43 1344.08,-613.95" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="1343.05,-616.55 1351.51,-616.91 1345.12,-611.35 1343.05,-616.55" />
-<text text-anchor="start" x="1201.5" y="-565" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toHorn</text>
-<text text-anchor="start" x="1201.5" y="-554" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   grounding: all rule instances</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M1164.08,-497.09C1358.35,-519.19 1620.94,-554.12 1849.5,-602 1884.94,-609.42 1922.45,-618.88 1958.19,-628.69" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="1957.81,-631.49 1966.27,-630.92 1959.3,-626.09 1957.81,-631.49" />
+<text text-anchor="start" x="1771.5" y="-579" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toHorn</text>
+<text text-anchor="start" x="1771.5" y="-568" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   grounding: all rule instances</text>
 </g>
 
 <g id="node4" class="node">
 <title>PS</title>
-<text text-anchor="start" x="439.5" y="-712.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Horn programs with function symbols (e.g. pure Prolog)</text>
-<text text-anchor="start" x="439.5" y="-689.7" font-family="DejaVu Sans" font-size="11.00">theory: rules h ← b₁,…,bₙ whose terms use function symbols</text>
-<text text-anchor="start" x="439.5" y="-677.7" font-family="DejaVu Sans" font-size="11.00">query: a ground atom</text>
-<text text-anchor="start" x="439.5" y="-665.7" font-family="DejaVu Sans" font-size="11.00">entailed: true in every Herbrand model of the rules</text>
-<polygon fill="#d4edda" stroke="transparent" points="434.5,-611.5 434.5,-657.5 823.5,-657.5 823.5,-611.5 434.5,-611.5" />
-<text text-anchor="start" x="439.5" y="-643.7" font-family="DejaVu Sans" font-size="11.00">local: FirstOrderHorn/Basic.lean: entailmentSystem;</text>
-<text text-anchor="start" x="439.5" y="-631.7" font-family="DejaVu Sans" font-size="11.00">entails_iff_derives</text>
-<text text-anchor="start" x="439.5" y="-619.7" font-family="DejaVu Sans" font-size="11.00">guarantee: none (entailment undecidable)</text>
-<polygon fill="none" stroke="#00795a" points="433,-611 433,-728 824,-728 824,-611 433,-611" />
+<text text-anchor="start" x="690" y="-726.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Horn programs with function symbols (e.g. pure Prolog)</text>
+<text text-anchor="start" x="576.5" y="-703.7" font-family="DejaVu Sans" font-size="11.00">theory: rules of the form h ← b₁, …, bₙ, where the atoms' terms are built from variables and function symbols</text>
+<text text-anchor="start" x="576.5" y="-691.7" font-family="DejaVu Sans" font-size="11.00">query: a ground atom q (no variables)</text>
+<text text-anchor="start" x="576.5" y="-679.7" font-family="DejaVu Sans" font-size="11.00">entailed: every set of ground atoms closed under all instances of the rules contains q</text>
+<text text-anchor="start" x="576.5" y="-667.7" font-family="DejaVu Sans" font-size="11.00">guarantee: none; entailment is undecidable</text>
+<polygon fill="#d4edda" stroke="transparent" points="571.5,-625.5 571.5,-659.5 1187.5,-659.5 1187.5,-625.5 571.5,-625.5" />
+<text text-anchor="start" x="576.5" y="-645.7" font-family="DejaVu Sans" font-size="11.00">local: FirstOrderHorn/Basic.lean: entailmentSystem;</text>
+<text text-anchor="start" x="576.5" y="-633.7" font-family="DejaVu Sans" font-size="11.00">entails_iff_derives</text>
+<polygon fill="none" stroke="#00795a" points="570.5,-625 570.5,-742 1188.5,-742 1188.5,-625 570.5,-625" />
 </g>
 
 <g id="edge1" class="edge">
 <title>DL-&gt;PS</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M628.5,-525.01C628.5,-549.57 628.5,-577.68 628.5,-602.47" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="625.7,-602.74 628.5,-610.74 631.3,-602.74 625.7,-602.74" />
-<text text-anchor="start" x="628.5" y="-565" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toFirstOrderHorn</text>
-<text text-anchor="start" x="628.5" y="-554" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   constants ↦ 0-ary functions; needs a constant</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M879.5,-550.01C879.5,-572.02 879.5,-595.55 879.5,-616.58" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="876.7,-616.81 879.5,-624.81 882.3,-616.81 876.7,-616.81" />
+<text text-anchor="start" x="879.5" y="-579" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toFirstOrderHorn</text>
+<text text-anchor="start" x="879.5" y="-568" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   constants ↦ 0-ary functions; needs a constant</text>
 </g>
 
 <g id="node5" class="node">
 <title>CHC</title>
-<text text-anchor="start" x="968" y="-712.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Constrained Horn clauses</text>
-<text text-anchor="start" x="859.5" y="-689.7" font-family="DejaVu Sans" font-size="11.00">theory: clauses h ← b₁,…,bₙ, φ; φ a constraint over a fixed structure D;</text>
-<text text-anchor="start" x="859.5" y="-677.7" font-family="DejaVu Sans" font-size="11.00">head an atom or a constraint (⊥ for a goal)</text>
-<text text-anchor="start" x="859.5" y="-665.7" font-family="DejaVu Sans" font-size="11.00">query: a predicate applied to elements of D</text>
-<text text-anchor="start" x="859.5" y="-653.7" font-family="DejaVu Sans" font-size="11.00">entailed: true in every interpretation of the predicates over D</text>
-<text text-anchor="start" x="859.5" y="-641.7" font-family="DejaVu Sans" font-size="11.00">satisfying the clauses</text>
-<polygon fill="#d4edda" stroke="transparent" points="854.5,-611.5 854.5,-633.5 1255.5,-633.5 1255.5,-611.5 854.5,-611.5" />
-<text text-anchor="start" x="859.5" y="-619.7" font-family="DejaVu Sans" font-size="11.00">local: ConstrainedHorn/Basic.lean: entailmentSystem</text>
-<polygon fill="none" stroke="#00795a" points="853,-611 853,-728 1256,-728 1256,-611 853,-611" />
+<text text-anchor="start" x="1440" y="-720.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Constrained Horn clauses</text>
+<text text-anchor="start" x="1224.5" y="-697.7" font-family="DejaVu Sans" font-size="11.00">theory: clauses of the form h ← b₁, …, bₙ, φ, where the bᵢ are atoms over uninterpreted predicates, φ is a</text>
+<text text-anchor="start" x="1224.5" y="-685.7" font-family="DejaVu Sans" font-size="11.00">formula over a fixed structure D (e.g. integer arithmetic), and h is an atom or a formula over D (⊥ for a goal)</text>
+<text text-anchor="start" x="1224.5" y="-673.7" font-family="DejaVu Sans" font-size="11.00">query: a predicate applied to elements of D</text>
+<text text-anchor="start" x="1224.5" y="-661.7" font-family="DejaVu Sans" font-size="11.00">entailed: every interpretation of the predicates over D that makes every clause true makes q true</text>
+<polygon fill="#d4edda" stroke="transparent" points="1219.5,-631.5 1219.5,-653.5 1834.5,-653.5 1834.5,-631.5 1219.5,-631.5" />
+<text text-anchor="start" x="1224.5" y="-639.7" font-family="DejaVu Sans" font-size="11.00">local: ConstrainedHorn/Basic.lean: entailmentSystem</text>
+<polygon fill="none" stroke="#00795a" points="1218,-631 1218,-736 1835,-736 1835,-631 1218,-631" />
 </g>
 
 <g id="edge2" class="edge">
 <title>DL-&gt;CHC</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M812.15,-525.08C831.76,-533.23 851.21,-541.92 869.5,-551 901.68,-566.97 935.3,-587.15 964.9,-606.26" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="963.71,-608.82 971.94,-610.83 966.76,-604.12 963.71,-608.82" />
-<text text-anchor="start" x="905.5" y="-565" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toConstrainedHorn</text>
-<text text-anchor="start" x="905.5" y="-554" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   needs a constant</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M1125.95,-550.01C1205.2,-576.23 1291,-604.61 1362.78,-628.35" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="1362.09,-631.07 1370.57,-630.92 1363.85,-625.75 1362.09,-631.07" />
+<text text-anchor="start" x="1221.5" y="-579" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toConstrainedHorn</text>
+<text text-anchor="start" x="1221.5" y="-568" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   needs a constant</text>
 </g>
 
 <g id="node3" class="node">
 <title>FHORN</title>
-<text text-anchor="start" x="481.5" y="-207.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Finite propositional definite Horn programs</text>
-<text text-anchor="start" x="448.5" y="-184.2" font-family="DejaVu Sans" font-size="11.00">theory: a finite set of clauses a₁ ∧ … ∧ aₙ → a</text>
-<text text-anchor="start" x="448.5" y="-172.2" font-family="DejaVu Sans" font-size="11.00">query: an atom a</text>
-<text text-anchor="start" x="448.5" y="-160.2" font-family="DejaVu Sans" font-size="11.00">entailed: true in every truth assignment satisfying the clauses</text>
-<polygon fill="#d4edda" stroke="transparent" points="443.5,-106 443.5,-152 814.5,-152 814.5,-106 443.5,-106" />
-<text text-anchor="start" x="448.5" y="-138.2" font-family="DejaVu Sans" font-size="11.00">local: Propositional/Horn/Consequence.lean: finEntailmentSystem</text>
-<text text-anchor="start" x="448.5" y="-126.2" font-family="DejaVu Sans" font-size="11.00">guarantee: naiveEval terminates and = entailment</text>
-<text text-anchor="start" x="448.5" y="-114.2" font-family="DejaVu Sans" font-size="11.00">(NaiveEvaluation.lean mem_naiveEval_iff)</text>
-<polygon fill="none" stroke="#00795a" points="442,-105.5 442,-222.5 815,-222.5 815,-105.5 442,-105.5" />
+<text text-anchor="start" x="732.5" y="-213.4" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Finite propositional definite Horn programs</text>
+<text text-anchor="start" x="613.5" y="-190.2" font-family="DejaVu Sans" font-size="11.00">theory: a finite set of clauses of the form a₁ ∧ … ∧ aₙ → a (n ≥ 0)</text>
+<text text-anchor="start" x="613.5" y="-178.2" font-family="DejaVu Sans" font-size="11.00">query: an atom q, whether or not it occurs in the clauses</text>
+<text text-anchor="start" x="613.5" y="-166.2" font-family="DejaVu Sans" font-size="11.00">entailed: every truth assignment to the atoms that makes every clause true also makes q true</text>
+<text text-anchor="start" x="613.5" y="-154.2" font-family="DejaVu Sans" font-size="11.00">guarantee: start from the clauses with n = 0 and repeatedly add the head of every clause</text>
+<text text-anchor="start" x="613.5" y="-142.2" font-family="DejaVu Sans" font-size="11.00">whose body atoms are all added; this stops, and the added atoms are exactly the entailed ones</text>
+<polygon fill="#d4edda" stroke="transparent" points="608.5,-100 608.5,-134 1151.5,-134 1151.5,-100 608.5,-100" />
+<text text-anchor="start" x="613.5" y="-120.2" font-family="DejaVu Sans" font-size="11.00">local: Propositional/Horn/Consequence.lean: finEntailmentSystem</text>
+<text text-anchor="start" x="613.5" y="-108.2" font-family="DejaVu Sans" font-size="11.00">guarantee proved: NaiveEvaluation.lean mem_naiveEval_iff</text>
+<polygon fill="none" stroke="#00795a" points="607,-99.5 607,-228.5 1152,-228.5 1152,-99.5 607,-99.5" />
 </g>
 
 <g id="edge10" class="edge">
 <title>FHORN-&gt;DL</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M628.5,-222.83C628.5,-270.04 628.5,-336.98 628.5,-387.63" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="625.7,-387.93 628.5,-395.93 631.3,-387.93 625.7,-387.93" />
-<text text-anchor="start" x="628.5" y="-362" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   ofFinHorn</text>
-<text text-anchor="start" x="628.5" y="-351" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   atom ↦ 0-ary predicate</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M879.5,-228.57C879.5,-271.61 879.5,-329.08 879.5,-376.76" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="876.7,-376.93 879.5,-384.93 882.3,-376.93 876.7,-376.93" />
+<text text-anchor="start" x="879.5" y="-362" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   ofFinHorn</text>
+<text text-anchor="start" x="879.5" y="-351" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   atom ↦ 0-ary predicate</text>
 </g>
 
 <g id="node8" class="node">
 <title>HEF</title>
-<text text-anchor="start" x="224" y="-880.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Universal Horn logic with equality</text>
-<text text-anchor="start" x="114.5" y="-857.7" font-family="DejaVu Sans" font-size="11.00">theory: rules h ← b₁,…,bₙ over relation atoms and equations, variables read as ∀</text>
-<text text-anchor="start" x="114.5" y="-845.7" font-family="DejaVu Sans" font-size="11.00">query: a relation atom or an equation</text>
-<text text-anchor="start" x="114.5" y="-833.7" font-family="DejaVu Sans" font-size="11.00">entailed: true in every nonempty structure satisfying the rules</text>
-<polygon fill="#d4edda" stroke="transparent" points="109.5,-803.5 109.5,-825.5 566.5,-825.5 566.5,-803.5 109.5,-803.5" />
-<text text-anchor="start" x="114.5" y="-811.7" font-family="DejaVu Sans" font-size="11.00">local: HornEquality/Basic.lean: entailmentSystem</text>
-<polygon fill="none" stroke="#00795a" points="108,-803 108,-896 567,-896 567,-803 108,-803" />
+<text text-anchor="start" x="460.5" y="-906.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Universal Horn logic with equality</text>
+<text text-anchor="start" x="295.5" y="-883.7" font-family="DejaVu Sans" font-size="11.00">theory: rules of the form h ← b₁, …, bₙ, where the atoms are relations R(t₁, …, tₖ) or equations s = t,</text>
+<text text-anchor="start" x="295.5" y="-871.7" font-family="DejaVu Sans" font-size="11.00">with variables read as holding for all values</text>
+<text text-anchor="start" x="295.5" y="-859.7" font-family="DejaVu Sans" font-size="11.00">query: such an atom q</text>
+<text text-anchor="start" x="295.5" y="-847.7" font-family="DejaVu Sans" font-size="11.00">entailed: every nonempty structure in which every rule holds satisfies q</text>
+<polygon fill="#d4edda" stroke="transparent" points="290.5,-817.5 290.5,-839.5 858.5,-839.5 858.5,-817.5 290.5,-817.5" />
+<text text-anchor="start" x="295.5" y="-825.7" font-family="DejaVu Sans" font-size="11.00">local: HornEquality/Basic.lean: entailmentSystem</text>
+<polygon fill="none" stroke="#00795a" points="289.5,-817 289.5,-922 859.5,-922 859.5,-817 289.5,-817" />
 </g>
 
 <g id="edge4" class="edge">
 <title>PS-&gt;HEF</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M540.19,-728.25C510.05,-747.59 476.01,-769.05 444.5,-788 438.65,-791.52 432.59,-795.1 426.47,-798.68" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="424.77,-796.43 419.26,-802.87 427.58,-801.27 424.77,-796.43" />
-<text text-anchor="start" x="480.5" y="-780" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   ofFirstOrderHorn</text>
-<text text-anchor="start" x="480.5" y="-769" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   needs a closed term</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M783.83,-742.21C746.65,-764.64 704.22,-790.24 667.32,-812.51" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="665.42,-810.38 660.01,-816.91 668.31,-815.18 665.42,-810.38" />
+<text text-anchor="start" x="718.5" y="-794" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   ofFirstOrderHorn</text>
+<text text-anchor="start" x="718.5" y="-783" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   needs a closed term</text>
 </g>
 
 <g id="node10" class="node">
 <title>SMT</title>
-<text text-anchor="start" x="626" y="-1248.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">First-order logic modulo theories (SMT: Z3, cvc5)</text>
-<text text-anchor="start" x="542.5" y="-1225.7" font-family="DejaVu Sans" font-size="11.00">theory: a set of sentences; some symbols have a meaning fixed by a class K of structures</text>
-<text text-anchor="start" x="542.5" y="-1213.7" font-family="DejaVu Sans" font-size="11.00">query: a sentence</text>
-<text text-anchor="start" x="542.5" y="-1201.7" font-family="DejaVu Sans" font-size="11.00">entailed: true in every nonempty structure in K satisfying the sentences</text>
-<polygon fill="#d4edda" stroke="transparent" points="537.5,-1171.5 537.5,-1193.5 1046.5,-1193.5 1046.5,-1171.5 537.5,-1171.5" />
-<text text-anchor="start" x="542.5" y="-1179.7" font-family="DejaVu Sans" font-size="11.00">local: FirstOrder/Modulo.lean: moduloEntailmentSystem</text>
-<polygon fill="none" stroke="#00795a" points="536,-1171 536,-1264 1047,-1264 1047,-1171 536,-1171" />
+<text text-anchor="start" x="936.5" y="-1274.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">First-order logic modulo theories (SMT: Z3, cvc5)</text>
+<text text-anchor="start" x="796.5" y="-1251.7" font-family="DejaVu Sans" font-size="11.00">theory: a set of first-order sentences, some of whose symbols have a meaning fixed by a class K of structures</text>
+<text text-anchor="start" x="796.5" y="-1239.7" font-family="DejaVu Sans" font-size="11.00">query: a sentence q</text>
+<text text-anchor="start" x="796.5" y="-1227.7" font-family="DejaVu Sans" font-size="11.00">entailed: every nonempty structure in K in which every sentence of the theory is true makes q true</text>
+<polygon fill="#d4edda" stroke="transparent" points="791.5,-1197.5 791.5,-1219.5 1413.5,-1219.5 1413.5,-1197.5 791.5,-1197.5" />
+<text text-anchor="start" x="796.5" y="-1205.7" font-family="DejaVu Sans" font-size="11.00">local: FirstOrder/Modulo.lean: moduloEntailmentSystem</text>
+<polygon fill="none" stroke="#00795a" points="790.5,-1197 790.5,-1290 1414.5,-1290 1414.5,-1197 790.5,-1197" />
 </g>
 
 <g id="edge7" class="edge">
 <title>CHC-&gt;SMT</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M1026.73,-728.16C975.46,-834.59 866.67,-1060.45 817.09,-1163.38" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="814.42,-1162.45 813.48,-1170.88 819.47,-1164.89 814.42,-1162.45" />
-<text text-anchor="start" x="930.5" y="-941" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toModulo</text>
-<text text-anchor="start" x="930.5" y="-930" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   background: structures isomorphic to D</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M1487.18,-736.24C1406.55,-842.36 1223.24,-1083.6 1142.24,-1190.19" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="1139.9,-1188.65 1137.29,-1196.71 1144.36,-1192.03 1139.9,-1188.65" />
+<text text-anchor="start" x="1321.5" y="-967" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   toModulo</text>
+<text text-anchor="start" x="1321.5" y="-956" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   background: structures isomorphic to D</text>
 </g>
 
 <g id="node6" class="node">
 <title>GE</title>
-<text text-anchor="start" x="132.5" y="-520.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Ground equations</text>
-<text text-anchor="start" x="6.5" y="-497.7" font-family="DejaVu Sans" font-size="11.00">theory: equations s = t between closed terms</text>
-<text text-anchor="start" x="6.5" y="-485.7" font-family="DejaVu Sans" font-size="11.00">query: an equation between closed terms</text>
-<text text-anchor="start" x="6.5" y="-473.7" font-family="DejaVu Sans" font-size="11.00">entailed: true in every nonempty structure satisfying the equations</text>
-<polygon fill="#d4edda" stroke="transparent" points="1.5,-443.5 1.5,-465.5 384.5,-465.5 384.5,-443.5 1.5,-443.5" />
-<text text-anchor="start" x="6.5" y="-451.7" font-family="DejaVu Sans" font-size="11.00">local: Equational/Basic.lean: entailmentSystem L Empty</text>
-<polygon fill="#dce9f9" stroke="transparent" points="1.5,-385.5 1.5,-443.5 384.5,-443.5 384.5,-385.5 1.5,-385.5" />
-<text text-anchor="start" x="6.5" y="-429.7" font-family="DejaVu Sans" font-size="11.00">Mathlib: partial</text>
-<text text-anchor="start" x="6.5" y="-417.7" font-family="DejaVu Sans" font-size="11.00">conGen, ringConGen (Mul/Add/ring only)</text>
-<text text-anchor="start" x="6.5" y="-405.7" font-family="DejaVu Sans" font-size="11.00">ModelTheory.Prestructure (any signature,</text>
-<text text-anchor="start" x="6.5" y="-393.7" font-family="DejaVu Sans" font-size="11.00">congruence given, not generated)</text>
-<polygon fill="none" stroke="#00795a" points="0,-385 0,-536 385,-536 385,-385 0,-385" />
+<text text-anchor="start" x="210" y="-527.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Ground equations</text>
+<text text-anchor="start" x="19.5" y="-504.7" font-family="DejaVu Sans" font-size="11.00">theory: equations of the form s = t between terms without variables</text>
+<text text-anchor="start" x="19.5" y="-492.7" font-family="DejaVu Sans" font-size="11.00">query: such an equation q</text>
+<text text-anchor="start" x="19.5" y="-480.7" font-family="DejaVu Sans" font-size="11.00">entailed: every nonempty structure in which every equation of the theory holds satisfies q</text>
+<polygon fill="#d4edda" stroke="transparent" points="14.5,-450.5 14.5,-472.5 526.5,-472.5 526.5,-450.5 14.5,-450.5" />
+<text text-anchor="start" x="19.5" y="-458.7" font-family="DejaVu Sans" font-size="11.00">local: Equational/Basic.lean: entailmentSystem L Empty</text>
+<polygon fill="#dce9f9" stroke="transparent" points="14.5,-392.5 14.5,-450.5 526.5,-450.5 526.5,-392.5 14.5,-392.5" />
+<text text-anchor="start" x="19.5" y="-436.7" font-family="DejaVu Sans" font-size="11.00">Mathlib: partial</text>
+<text text-anchor="start" x="19.5" y="-424.7" font-family="DejaVu Sans" font-size="11.00">conGen, ringConGen (Mul/Add/ring only)</text>
+<text text-anchor="start" x="19.5" y="-412.7" font-family="DejaVu Sans" font-size="11.00">ModelTheory.Prestructure (any signature,</text>
+<text text-anchor="start" x="19.5" y="-400.7" font-family="DejaVu Sans" font-size="11.00">congruence given, not generated)</text>
+<polygon fill="none" stroke="#00795a" points="13.5,-392 13.5,-543 527.5,-543 527.5,-392 13.5,-392" />
 </g>
 
 <g id="node7" class="node">
 <title>EQ</title>
-<text text-anchor="start" x="126.5" y="-735.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Equational theories</text>
-<text text-anchor="start" x="6.5" y="-712.7" font-family="DejaVu Sans" font-size="11.00">theory: equations s = t between terms, variables read as ∀</text>
-<text text-anchor="start" x="6.5" y="-700.7" font-family="DejaVu Sans" font-size="11.00">query: an equation</text>
-<text text-anchor="start" x="6.5" y="-688.7" font-family="DejaVu Sans" font-size="11.00">entailed: true in every nonempty structure satisfying the equations</text>
-<polygon fill="#d4edda" stroke="transparent" points="1.5,-658.5 1.5,-680.5 384.5,-680.5 384.5,-658.5 1.5,-658.5" />
-<text text-anchor="start" x="6.5" y="-666.7" font-family="DejaVu Sans" font-size="11.00">local: Equational/Basic.lean: entailmentSystem</text>
-<polygon fill="#dce9f9" stroke="transparent" points="1.5,-588.5 1.5,-658.5 384.5,-658.5 384.5,-588.5 1.5,-588.5" />
-<text text-anchor="start" x="6.5" y="-644.7" font-family="DejaVu Sans" font-size="11.00">Mathlib: partial</text>
-<text text-anchor="start" x="6.5" y="-632.7" font-family="DejaVu Sans" font-size="11.00">ModelTheory.Term (no Structure instance)</text>
-<text text-anchor="start" x="6.5" y="-620.7" font-family="DejaVu Sans" font-size="11.00">Endofunctor.Algebra initial + Lambek; QPF.Fix</text>
-<text text-anchor="start" x="6.5" y="-608.7" font-family="DejaVu Sans" font-size="11.00">monads, Eilenberg–Moore algebras</text>
-<text text-anchor="start" x="6.5" y="-596.7" font-family="DejaVu Sans" font-size="11.00">missing: terms / equations, Lawvere, Birkhoff</text>
-<polygon fill="none" stroke="#00795a" points="0,-588 0,-751 385,-751 385,-588 0,-588" />
+<text text-anchor="start" x="204.5" y="-749.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Equational theories</text>
+<text text-anchor="start" x="6.5" y="-726.7" font-family="DejaVu Sans" font-size="11.00">theory: equations of the form s = t between terms with variables, read as holding for all values</text>
+<text text-anchor="start" x="6.5" y="-714.7" font-family="DejaVu Sans" font-size="11.00">query: such an equation q</text>
+<text text-anchor="start" x="6.5" y="-702.7" font-family="DejaVu Sans" font-size="11.00">entailed: every nonempty structure in which every equation of the theory holds satisfies q</text>
+<polygon fill="#d4edda" stroke="transparent" points="1.5,-672.5 1.5,-694.5 540.5,-694.5 540.5,-672.5 1.5,-672.5" />
+<text text-anchor="start" x="6.5" y="-680.7" font-family="DejaVu Sans" font-size="11.00">local: Equational/Basic.lean: entailmentSystem</text>
+<polygon fill="#dce9f9" stroke="transparent" points="1.5,-602.5 1.5,-672.5 540.5,-672.5 540.5,-602.5 1.5,-602.5" />
+<text text-anchor="start" x="6.5" y="-658.7" font-family="DejaVu Sans" font-size="11.00">Mathlib: partial</text>
+<text text-anchor="start" x="6.5" y="-646.7" font-family="DejaVu Sans" font-size="11.00">ModelTheory.Term (no Structure instance)</text>
+<text text-anchor="start" x="6.5" y="-634.7" font-family="DejaVu Sans" font-size="11.00">Endofunctor.Algebra initial + Lambek; QPF.Fix</text>
+<text text-anchor="start" x="6.5" y="-622.7" font-family="DejaVu Sans" font-size="11.00">monads, Eilenberg–Moore algebras</text>
+<text text-anchor="start" x="6.5" y="-610.7" font-family="DejaVu Sans" font-size="11.00">missing: terms / equations, Lawvere, Birkhoff</text>
+<polygon fill="none" stroke="#00795a" points="0,-602 0,-765 541,-765 541,-602 0,-602" />
 </g>
 
 <g id="edge3" class="edge">
 <title>GE-&gt;EQ</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M194.5,-536.23C194.5,-550.4 194.5,-565.35 194.5,-579.9" />
-<path fill="none" stroke="transparent" stroke-width="1.5" d="M192.5,-536.23C192.5,-550.4 192.5,-565.35 192.5,-579.9" />
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M190.5,-536.23C190.5,-550.4 190.5,-565.35 190.5,-579.9" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="189.7,-579.93 192.5,-587.93 195.3,-579.93 189.7,-579.93" />
-<text text-anchor="start" x="192.5" y="-559.5" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   localOfGround</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M272.5,-543.05C272.5,-559.32 272.5,-576.7 272.5,-593.48" />
+<path fill="none" stroke="transparent" stroke-width="1.5" d="M270.5,-543.05C270.5,-559.32 270.5,-576.7 270.5,-593.48" />
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M268.5,-543.05C268.5,-559.32 268.5,-576.7 268.5,-593.48" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="267.7,-593.66 270.5,-601.66 273.3,-593.66 267.7,-593.66" />
+<text text-anchor="start" x="270.5" y="-573.5" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   localOfGround</text>
 </g>
 
 <g id="edge5" class="edge">
 <title>EQ-&gt;HEF</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M258.21,-751.17C270.69,-766.48 283.43,-782.13 294.96,-796.27" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="292.94,-798.23 300.16,-802.66 297.28,-794.69 292.94,-798.23" />
-<text text-anchor="start" x="286.5" y="-780" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   ofEquational</text>
-<text text-anchor="start" x="286.5" y="-769" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   equation ↦ rule with no body</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M403.84,-765.21C430.38,-781.27 457.69,-797.8 482.47,-812.8" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="481.09,-815.24 489.39,-816.98 483.99,-810.45 481.09,-815.24" />
+<text text-anchor="start" x="459.5" y="-794" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   ofEquational</text>
+<text text-anchor="start" x="459.5" y="-783" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   equation ↦ rule with no body</text>
 </g>
 
 <g id="node9" class="node">
 <title>FOL</title>
-<text text-anchor="start" x="180" y="-1103.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Full first-order logic with equality (Vampire, E)</text>
-<text text-anchor="start" x="149.5" y="-1080.7" font-family="DejaVu Sans" font-size="11.00">theory: a set of sentences</text>
-<text text-anchor="start" x="149.5" y="-1068.7" font-family="DejaVu Sans" font-size="11.00">query: a sentence</text>
-<text text-anchor="start" x="149.5" y="-1056.7" font-family="DejaVu Sans" font-size="11.00">entailed: true in every nonempty structure satisfying the sentences</text>
-<polygon fill="#d4edda" stroke="transparent" points="144.5,-1026.5 144.5,-1048.5 530.5,-1048.5 530.5,-1026.5 144.5,-1026.5" />
-<text text-anchor="start" x="149.5" y="-1034.7" font-family="DejaVu Sans" font-size="11.00">local: FirstOrder/Consequence.lean: firstOrderEntailmentSystem</text>
-<polygon fill="#a9cdf0" stroke="transparent" points="144.5,-980.5 144.5,-1026.5 530.5,-1026.5 530.5,-980.5 144.5,-980.5" />
-<text text-anchor="start" x="149.5" y="-1012.7" font-family="DejaVu Sans" font-size="11.00">Mathlib: full (semantics)</text>
-<text text-anchor="start" x="149.5" y="-1000.7" font-family="DejaVu Sans" font-size="11.00">ModelTheory: Syntax (BoundedFormula.equal),</text>
-<text text-anchor="start" x="149.5" y="-988.7" font-family="DejaVu Sans" font-size="11.00">Semantics, Satisfiability</text>
-<polygon fill="none" stroke="#0072b2" points="143.5,-980 143.5,-1119 531.5,-1119 531.5,-980 143.5,-980" />
+<text text-anchor="start" x="417" y="-1129.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Full first-order logic with equality (Vampire, E)</text>
+<text text-anchor="start" x="311.5" y="-1106.7" font-family="DejaVu Sans" font-size="11.00">theory: a set of first-order sentences</text>
+<text text-anchor="start" x="311.5" y="-1094.7" font-family="DejaVu Sans" font-size="11.00">query: a sentence q</text>
+<text text-anchor="start" x="311.5" y="-1082.7" font-family="DejaVu Sans" font-size="11.00">entailed: every nonempty structure in which every sentence of the theory is true makes q true</text>
+<polygon fill="#d4edda" stroke="transparent" points="306.5,-1052.5 306.5,-1074.5 842.5,-1074.5 842.5,-1052.5 306.5,-1052.5" />
+<text text-anchor="start" x="311.5" y="-1060.7" font-family="DejaVu Sans" font-size="11.00">local: FirstOrder/Consequence.lean: firstOrderEntailmentSystem</text>
+<polygon fill="#a9cdf0" stroke="transparent" points="306.5,-1006.5 306.5,-1052.5 842.5,-1052.5 842.5,-1006.5 306.5,-1006.5" />
+<text text-anchor="start" x="311.5" y="-1038.7" font-family="DejaVu Sans" font-size="11.00">Mathlib: full (semantics)</text>
+<text text-anchor="start" x="311.5" y="-1026.7" font-family="DejaVu Sans" font-size="11.00">ModelTheory: Syntax (BoundedFormula.equal),</text>
+<text text-anchor="start" x="311.5" y="-1014.7" font-family="DejaVu Sans" font-size="11.00">Semantics, Satisfiability</text>
+<polygon fill="none" stroke="#0072b2" points="305.5,-1006 305.5,-1145 843.5,-1145 843.5,-1006 305.5,-1006" />
 </g>
 
 <g id="edge6" class="edge">
 <title>HEF-&gt;FOL</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M337.5,-896.42C337.5,-918.79 337.5,-946.29 337.5,-971.73" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="334.7,-971.91 337.5,-979.91 340.3,-971.91 334.7,-971.91" />
-<text text-anchor="start" x="337.5" y="-941" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   HornEquality.toFirstOrder</text>
-<text text-anchor="start" x="337.5" y="-930" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   rules ↦ ∀-closed implications</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M574.5,-922.24C574.5,-945.14 574.5,-972.55 574.5,-997.76" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="571.7,-997.86 574.5,-1005.86 577.3,-997.86 571.7,-997.86" />
+<text text-anchor="start" x="574.5" y="-967" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   HornEquality.toFirstOrder</text>
+<text text-anchor="start" x="574.5" y="-956" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   rules ↦ ∀-closed implications</text>
 </g>
 
 <g id="edge8" class="edge">
 <title>FOL-&gt;SMT</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M521.07,-1119.11C554.46,-1131.47 589,-1144.18 621.5,-1156 632.49,-1160 643.89,-1164.11 655.34,-1168.23" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="654.4,-1170.87 662.87,-1170.94 656.29,-1165.6 654.4,-1170.87" />
-<text text-anchor="start" x="621.5" y="-1148" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   ofFirstOrder</text>
-<text text-anchor="start" x="621.5" y="-1137" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   empty background</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M666.81,-1145.07C689.33,-1159.16 714.02,-1172.56 738.5,-1182 752.75,-1187.5 767.51,-1192.5 782.54,-1197.04" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="781.97,-1199.79 790.43,-1199.38 783.56,-1194.42 781.97,-1199.79" />
+<text text-anchor="start" x="738.5" y="-1174" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   ofFirstOrder</text>
+<text text-anchor="start" x="738.5" y="-1163" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   empty background</text>
 </g>
 
 <g id="node11" class="node">
 <title>HOL</title>
-<text text-anchor="start" x="196.5" y="-1248.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Higher-order logic (Isabelle/HOL)</text>
-<text text-anchor="start" x="114.5" y="-1225.7" font-family="DejaVu Sans" font-size="11.00">theory: a set of formulas of simple type theory, variables read as ∀</text>
-<text text-anchor="start" x="114.5" y="-1213.7" font-family="DejaVu Sans" font-size="11.00">query: a formula</text>
-<text text-anchor="start" x="114.5" y="-1201.7" font-family="DejaVu Sans" font-size="11.00">entailed: true in every standard interpretation satisfying the formulas</text>
-<polygon fill="#d4edda" stroke="transparent" points="109.5,-1171.5 109.5,-1193.5 505.5,-1193.5 505.5,-1171.5 109.5,-1171.5" />
-<text text-anchor="start" x="114.5" y="-1179.7" font-family="DejaVu Sans" font-size="11.00">local: HigherOrder/Basic.lean: entailmentSystem</text>
-<polygon fill="none" stroke="#00795a" points="108.5,-1171 108.5,-1264 506.5,-1264 506.5,-1171 108.5,-1171" />
+<text text-anchor="start" x="376" y="-1274.9" font-family="DejaVu Sans" font-weight="bold" font-size="12.00">Higher-order logic (Isabelle/HOL)</text>
+<text text-anchor="start" x="218.5" y="-1251.7" font-family="DejaVu Sans" font-size="11.00">theory: a set of formulas of simple type theory, with variables read as holding for all values</text>
+<text text-anchor="start" x="218.5" y="-1239.7" font-family="DejaVu Sans" font-size="11.00">query: such a formula q</text>
+<text text-anchor="start" x="218.5" y="-1227.7" font-family="DejaVu Sans" font-size="11.00">entailed: every standard interpretation in which every formula of the theory is true makes q true</text>
+<polygon fill="#d4edda" stroke="transparent" points="213.5,-1197.5 213.5,-1219.5 760.5,-1219.5 760.5,-1197.5 213.5,-1197.5" />
+<text text-anchor="start" x="218.5" y="-1205.7" font-family="DejaVu Sans" font-size="11.00">local: HigherOrder/Basic.lean: entailmentSystem</text>
+<polygon fill="none" stroke="#00795a" points="212,-1197 212,-1290 761,-1290 761,-1197 212,-1197" />
 </g>
 
 <g id="edge9" class="edge">
 <title>FOL-&gt;HOL</title>
-<path fill="none" stroke="#00795a" stroke-width="1.5" d="M325.04,-1119.46C322.43,-1133.9 319.71,-1148.93 317.22,-1162.73" />
-<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="314.45,-1162.32 315.78,-1170.7 319.96,-1163.32 314.45,-1162.32" />
-<text text-anchor="start" x="322.5" y="-1148" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   HigherOrder.ofFirstOrder</text>
-<text text-anchor="start" x="322.5" y="-1137" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   symbols ↦ typed constants</text>
+<path fill="none" stroke="#00795a" stroke-width="1.5" d="M537.94,-1145.46C530.14,-1160.17 522.02,-1175.5 514.6,-1189.5" />
+<polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="512.06,-1188.32 510.78,-1196.7 517,-1190.94 512.06,-1188.32" />
+<text text-anchor="start" x="528.5" y="-1174" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   HigherOrder.ofFirstOrder</text>
+<text text-anchor="start" x="528.5" y="-1163" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   symbols ↦ typed constants</text>
 </g>
 
 <g id="node12" class="node">
 <title>LEG</title>
-<text text-anchor="start" x="847.5" y="-301.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Node: theories, queries, entailment.</text>
-<text text-anchor="start" x="847.5" y="-290.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Arrow from A to B: embedding,</text>
-<text text-anchor="start" x="847.5" y="-279.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Γ ⊧ φ in A ⟺ τ(Γ) ⊧ τ(φ) in B</text>
-<text text-anchor="start" x="847.5" y="-263.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Line: solid = formalized somewhere;</text>
-<text text-anchor="start" x="847.5" y="-252.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">dashed = not formalized</text>
-<text text-anchor="start" x="847.5" y="-235.2" font-family="DejaVu Sans" font-size="11.00" fill="#00795a">━━━▶</text>
-<text text-anchor="start" x="940.5" y="-235.2" font-family="DejaVu Sans" font-size="11.00">single arrow: embedding proved</text>
-<text text-anchor="start" x="847.5" y="-212.2" font-family="DejaVu Sans" font-size="11.00" fill="#00795a">═══▶</text>
-<text text-anchor="start" x="940.5" y="-218.2" font-family="DejaVu Sans" font-size="11.00">double arrow: also proved local (each</text>
-<text text-anchor="start" x="940.5" y="-206.2" font-family="DejaVu Sans" font-size="11.00">constructor rewritten where it stands)</text>
-<text text-anchor="start" x="847.5" y="-184.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="#00795a">↪</text>
-<text text-anchor="start" x="940.5" y="-189.2" font-family="DejaVu Sans" font-size="11.00">hooked tail: also proved that no local</text>
-<text text-anchor="start" x="940.5" y="-177.2" font-family="DejaVu Sans" font-size="11.00">embedding goes back</text>
-<text text-anchor="start" x="847.5" y="-160.2" font-family="DejaVu Sans" font-size="11.00" fill="#555555">╍╍╍▶</text>
-<text text-anchor="start" x="940.5" y="-160.2" font-family="DejaVu Sans" font-size="11.00">dashed arrow: not formalized</text>
-<text text-anchor="start" x="847.5" y="-144.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Colour = where:</text>
-<polygon fill="#e6e6e6" stroke="transparent" points="845.5,-115 845.5,-137 937.5,-137 937.5,-115 845.5,-115" />
-<polygon fill="none" stroke="#767676" stroke-dasharray="5,2" points="845.5,-115 845.5,-137 937.5,-137 937.5,-115 845.5,-115" />
-<text text-anchor="start" x="879" y="-123.2" font-family="DejaVu Sans" font-size="11.00">grey</text>
-<text text-anchor="start" x="940.5" y="-123.2" font-family="DejaVu Sans" font-size="11.00">nowhere</text>
-<polygon fill="#dce9f9" stroke="transparent" stroke-dasharray="5,2" points="845.5,-92 845.5,-114 937.5,-114 937.5,-92 845.5,-92" />
-<polygon fill="none" stroke="#0072b2" stroke-dasharray="5,2" points="845.5,-92 845.5,-114 937.5,-114 937.5,-92 845.5,-92" />
-<text text-anchor="start" x="865.5" y="-100.2" font-family="DejaVu Sans" font-size="11.00">light blue</text>
-<text text-anchor="start" x="940.5" y="-100.2" font-family="DejaVu Sans" font-size="11.00">Mathlib has parts only (still dashed)</text>
-<polygon fill="#a9cdf0" stroke="transparent" stroke-dasharray="5,2" points="845.5,-69 845.5,-91 937.5,-91 937.5,-69 845.5,-69" />
-<polygon fill="none" stroke="#0072b2" points="845.5,-69 845.5,-91 937.5,-91 937.5,-69 845.5,-69" />
-<text text-anchor="start" x="879.5" y="-77.2" font-family="DejaVu Sans" font-size="11.00">blue</text>
-<text text-anchor="start" x="940.5" y="-77.2" font-family="DejaVu Sans" font-size="11.00">Mathlib (and/or upstream cslib)</text>
-<polygon fill="#d4edda" stroke="transparent" points="845.5,-46 845.5,-68 937.5,-68 937.5,-46 845.5,-46" />
-<polygon fill="none" stroke="#00795a" points="845.5,-46 845.5,-68 937.5,-68 937.5,-46 845.5,-46" />
-<text text-anchor="start" x="875.5" y="-54.2" font-family="DejaVu Sans" font-size="11.00">green</text>
-<text text-anchor="start" x="940.5" y="-54.2" font-family="DejaVu Sans" font-size="11.00">local cslib branch, not upstream</text>
-<text text-anchor="start" x="847.5" y="-34.2" font-family="DejaVu Sans" font-size="11.00">Guarantees (termination, completeness of an algorithm) are</text>
-<text text-anchor="start" x="847.5" y="-22.2" font-family="DejaVu Sans" font-size="11.00">per node and do not transfer along arrows.</text>
+<text text-anchor="start" x="1184.5" y="-301.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Node: theories, queries, entailment.</text>
+<text text-anchor="start" x="1184.5" y="-290.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Arrow from A to B: embedding,</text>
+<text text-anchor="start" x="1184.5" y="-279.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Γ ⊧ φ in A ⟺ τ(Γ) ⊧ τ(φ) in B</text>
+<text text-anchor="start" x="1184.5" y="-263.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Line: solid = formalized somewhere;</text>
+<text text-anchor="start" x="1184.5" y="-252.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">dashed = not formalized</text>
+<text text-anchor="start" x="1184.5" y="-235.2" font-family="DejaVu Sans" font-size="11.00" fill="#00795a">━━━▶</text>
+<text text-anchor="start" x="1277.5" y="-235.2" font-family="DejaVu Sans" font-size="11.00">single arrow: embedding proved</text>
+<text text-anchor="start" x="1184.5" y="-212.2" font-family="DejaVu Sans" font-size="11.00" fill="#00795a">═══▶</text>
+<text text-anchor="start" x="1277.5" y="-218.2" font-family="DejaVu Sans" font-size="11.00">double arrow: also proved local (each</text>
+<text text-anchor="start" x="1277.5" y="-206.2" font-family="DejaVu Sans" font-size="11.00">constructor rewritten where it stands)</text>
+<text text-anchor="start" x="1184.5" y="-184.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00" fill="#00795a">↪</text>
+<text text-anchor="start" x="1277.5" y="-189.2" font-family="DejaVu Sans" font-size="11.00">hooked tail: also proved that no local</text>
+<text text-anchor="start" x="1277.5" y="-177.2" font-family="DejaVu Sans" font-size="11.00">embedding goes back</text>
+<text text-anchor="start" x="1184.5" y="-160.2" font-family="DejaVu Sans" font-size="11.00" fill="#555555">╍╍╍▶</text>
+<text text-anchor="start" x="1277.5" y="-160.2" font-family="DejaVu Sans" font-size="11.00">dashed arrow: not formalized</text>
+<text text-anchor="start" x="1184.5" y="-144.2" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Colour = where:</text>
+<polygon fill="#e6e6e6" stroke="transparent" points="1182.5,-115 1182.5,-137 1274.5,-137 1274.5,-115 1182.5,-115" />
+<polygon fill="none" stroke="#767676" stroke-dasharray="5,2" points="1182.5,-115 1182.5,-137 1274.5,-137 1274.5,-115 1182.5,-115" />
+<text text-anchor="start" x="1216" y="-123.2" font-family="DejaVu Sans" font-size="11.00">grey</text>
+<text text-anchor="start" x="1277.5" y="-123.2" font-family="DejaVu Sans" font-size="11.00">nowhere</text>
+<polygon fill="#dce9f9" stroke="transparent" stroke-dasharray="5,2" points="1182.5,-92 1182.5,-114 1274.5,-114 1274.5,-92 1182.5,-92" />
+<polygon fill="none" stroke="#0072b2" stroke-dasharray="5,2" points="1182.5,-92 1182.5,-114 1274.5,-114 1274.5,-92 1182.5,-92" />
+<text text-anchor="start" x="1202.5" y="-100.2" font-family="DejaVu Sans" font-size="11.00">light blue</text>
+<text text-anchor="start" x="1277.5" y="-100.2" font-family="DejaVu Sans" font-size="11.00">Mathlib has parts only (still dashed)</text>
+<polygon fill="#a9cdf0" stroke="transparent" stroke-dasharray="5,2" points="1182.5,-69 1182.5,-91 1274.5,-91 1274.5,-69 1182.5,-69" />
+<polygon fill="none" stroke="#0072b2" points="1182.5,-69 1182.5,-91 1274.5,-91 1274.5,-69 1182.5,-69" />
+<text text-anchor="start" x="1216.5" y="-77.2" font-family="DejaVu Sans" font-size="11.00">blue</text>
+<text text-anchor="start" x="1277.5" y="-77.2" font-family="DejaVu Sans" font-size="11.00">Mathlib (and/or upstream cslib)</text>
+<polygon fill="#d4edda" stroke="transparent" points="1182.5,-46 1182.5,-68 1274.5,-68 1274.5,-46 1182.5,-46" />
+<polygon fill="none" stroke="#00795a" points="1182.5,-46 1182.5,-68 1274.5,-68 1274.5,-46 1182.5,-46" />
+<text text-anchor="start" x="1212.5" y="-54.2" font-family="DejaVu Sans" font-size="11.00">green</text>
+<text text-anchor="start" x="1277.5" y="-54.2" font-family="DejaVu Sans" font-size="11.00">local cslib branch, not upstream</text>
+<text text-anchor="start" x="1184.5" y="-34.2" font-family="DejaVu Sans" font-size="11.00">Guarantees (termination, completeness of an algorithm) are</text>
+<text text-anchor="start" x="1184.5" y="-22.2" font-family="DejaVu Sans" font-size="11.00">per node and do not transfer along arrows.</text>
 </g>
-<line x1="4" x2="1644" y1="-960" y2="-960" stroke="#AD4500" stroke-width="1.5" stroke-dasharray="8,4" /><text x="1644" y="-965" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">no canonical model: a tool searches for a proof or a countermodel</text><text x="1644" y="-965" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="#AD4500">no canonical model: a tool searches for a proof or a countermodel</text><text x="1644" y="-947" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">canonical model: a tool constructs it</text><text x="1644" y="-947" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="#AD4500">canonical model: a tool constructs it</text></g>
+<line x1="4" x2="2398.5" y1="-986" y2="-986" stroke="#AD4500" stroke-width="1.5" stroke-dasharray="8,4" /><text x="2398.5" y="-991" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">no canonical model: a tool searches for a proof or a countermodel</text><text x="2398.5" y="-991" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="#AD4500">no canonical model: a tool searches for a proof or a countermodel</text><text x="2398.5" y="-973" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round">canonical model: a tool constructs it</text><text x="2398.5" y="-973" text-anchor="end" font-family="DejaVu Sans" font-size="11" font-style="italic" fill="#AD4500">canonical model: a tool constructs it</text></g>
 </svg>
