@@ -13,28 +13,18 @@
 
 `lean-definitions-review.md` has 36 numbered findings; the numbers below are its. Each corrected definition gets its citation in its docstring. A definition change breaks the proofs that depend on it; the previous proofs are in git and usually adapt.
 
-### First-order logic modulo theories (26, 31, 32, 33)
+### First-order logic modulo theories (26, 31)
 
 - The logic must be many-sorted (SMT-LIB 2.6, section 5.1, Definitions 1 and 6): several sorts, each a nonempty domain, with function and predicate symbols typed over them. Mathlib has no many-sorted first-order logic, so syntax, structures and satisfaction have to be written from scratch. This is the largest remaining item.
-- The class of background structures must be closed under isomorphism (SMT-LIB Definitions 11 and 12).
 - Constrained Horn clauses then move to the many-sorted setting, and first-order logic embeds as the one-sorted case.
-- The docstring should state the universe in which structures are taken.
 
-### Higher-order logic (34, 35, 36)
-
-- Add a description operator as a primitive term constructor whose interpretation is fixed (it maps a singleton set to its element), as in Andrews's system (Stanford Encyclopedia, "Church's Type Theory", section 1.4.1).
-- State in the docstring that entailment depends on the universe of domains, and that truth values are Lean propositions, which is a two-element type only with classical axioms.
-
-### Queries, names and attributions (3, 4, 5, 10, 15, 30)
+### Queries (3, 10, 15)
 
 - In the Horn family a query is one atom. Queries should be goals: conjunctions of atoms, with variables where the logic has them (answered existentially). This changes the query translation of every embedding out of those logics.
-- `exists_program_iff` in `Propositional/Horn/Closure.lean` attributes the intersection-closure characterisation to McKinsey 1943 and Horn 1951; neither paper was checked. Remove or verify.
-- `Horn.Program` allows infinitely many clauses; say in its docstring that this generalises the usual finite notion.
-- The docstring of `firstOrderEntailmentSystem` should state that structures are taken in one universe and why that is harmless.
 
 ### Sources to obtain
 
-The reviewer could not open these, and the docstrings cite weaker sources in their place: Lloyd, *Foundations of Logic Programming* (currently Wikipedia, for the Herbrand universe); Abiteboul, Hull and Vianu, *Foundations of Databases*, chapter 12 (currently Krötzsch's lecture notes, for Datalog safety and input predicates); McKinsey (Journal of Symbolic Logic 1943) and Horn (Journal of Symbolic Logic 1951); Andrews, *An Introduction to Mathematical Logic and Type Theory*, section 5.4.
+The reviewer could not open these, and the docstrings cite weaker sources in their place: Lloyd, *Foundations of Logic Programming* (currently Wikipedia, for the Herbrand universe); Abiteboul, Hull and Vianu, *Foundations of Databases*, chapter 12 (currently Krötzsch's lecture notes, for Datalog safety and input predicates); Andrews, *An Introduction to Mathematical Logic and Type Theory*, section 5.4.
 
 ## After the review fixes
 
