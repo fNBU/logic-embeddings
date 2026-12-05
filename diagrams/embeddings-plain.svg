@@ -225,14 +225,14 @@
 <polygon fill="none" stroke="#333333" points="493.5,-876 493.5,-947 1034.5,-947 1034.5,-876 493.5,-876" />
 </g>
 
-<g id="edge5" class="edge">
+<g id="edge5" class="edge no-reverse">
 <title>GE-&gt;EQ</title>
 <path fill="none" stroke="#333333" stroke-width="1.5" d="M766,-710.6C766,-752.34 766,-822.51 766,-867.63" />
 <path fill="none" stroke="transparent" stroke-width="1.5" d="M764,-710.6C764,-752.34 764,-822.51 764,-867.63" />
 <path fill="none" stroke="#333333" stroke-width="1.5" d="M762,-710.6C762,-752.34 762,-822.51 762,-867.63" />
 <polygon fill="#333333" stroke="#333333" stroke-width="1.5" points="761.2,-867.76 764,-875.76 766.8,-867.76 761.2,-867.76" />
 <text text-anchor="middle" x="766" y="-842" font-family="DejaVu Sans" font-size="10.00" fill="#333333"> </text>
-</g>
+<line x1="766" y1="-711.2" x2="766" y2="-717.6" stroke="white" stroke-width="4" /><line x1="762" y1="-711.2" x2="762" y2="-717.6" stroke="white" stroke-width="4" /><path d="M766,-717.6 C766,-711.615 775,-711.615 775,-717.6" fill="none" stroke="#333333" stroke-width="1.5" /></g>
 
 <g id="edge7" class="edge no-reverse">
 <title>EQ-&gt;HEF</title>

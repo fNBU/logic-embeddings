@@ -75,7 +75,7 @@ digraph embeddings {
   // A double line marks an arrow proved to be a local embedding (Cslib.Logic.LocalEmbedding).
   // An edge with class="no-reverse" is one for which it is also proved that no local embedding goes
   // in the opposite direction; arrow_tails.py draws a hook on its tail, as on the arrow ↪.
-  GE -> EQ [color="#00795A:invis:#00795A", penwidth=1.5, style=solid, fontcolor="#00795A", weight=4,
+  GE -> EQ [color="#00795A:invis:#00795A", class="no-reverse", penwidth=1.5, style=solid, fontcolor="#00795A", weight=4,
     label="   localOfGround\l"];
   PS -> HEF [color="#00795A:invis:#00795A", class="no-reverse", penwidth=1.5, style=solid, fontcolor="#00795A",
     label="   ofFirstOrderHorn\l   needs a closed term\l   local: localOfFirstOrderHorn\l"];

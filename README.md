@@ -36,7 +36,7 @@ A `LocalEmbedding A B` translates each constructor of the presentation `A` into 
 - every logic has distinct sentence and query sorts (equational, first-order, modulo and higher-order logic have a sentence sort `axiom` wrapping an equation or formula); with one shared sort, "no local embedding" would follow from the sorts alone;
 - variables in queries are read universally, as in first-order logic: in function-free Horn programs they range over the constants and one element named by no constant (`Option Const`); in Horn programs with function symbols each query variable is a fresh constant.
 
-Two properties of `LocalEmbedding` limit what the non-existence results mean. The templates may treat different symbols differently (the condition that they treat them alike, `Translation.Uniform`, is not yet defined), which makes non-existence harder to prove, not easier. And many non-existence proofs rest on one shallow observation each, stated below; they separate the presentations, and how much they say about the logics is a judgement the reader should make from the argument.
+Two properties of `LocalEmbedding` limit what the non-existence results mean. The templates may treat different symbols differently (the condition that they treat them alike, `Translation.Uniform`, is defined but no logic has its renamings yet and `LocalEmbedding` does not require it), which makes non-existence harder to prove, not easier. And many non-existence proofs rest on one shallow observation each, stated below; they separate the presentations, and how much they say about the logics is a judgement the reader should make from the argument.
 
 ### Arrows proved local
 
@@ -58,8 +58,9 @@ Each statement is `IsEmpty (LocalEmbedding A B)` for the presentations, under th
 - first-order → Horn with equality (`HornEquality.isEmpty_localEmbedding_firstOrder`), no hypotheses; and → Horn with function symbols, by composition. Queries are atoms, and an atom template cannot express implication.
 - modulo theories → constrained Horn (`ConstrainedHorn.isEmpty_localEmbedding_modulo`), no hypotheses. Same argument.
 - higher-order → first-order (`FirstOrderLogic.isEmpty_localEmbedding_higherOrder`), no hypotheses. Local embeddings reflect compactness; the first-order presentation is compact (Łoś's theorem, proved in the file), higher-order logic with standard semantics is not.
+- equational theories → ground equations (`Equational.isEmpty_localEmbedding_ground`): needs two variable names and a function symbol of positive arity. The equation template is analysed by shape; in the remaining case every axiom `w = g^n(v)` entails all equations, and a congruence-closure argument forces all translated queries to share a side.
 
-Not proved: equational theories → ground equations (`Equational_isEmpty_localEmbedding_ground.lean`, `sorry`; the congruence-closure part is proved). Not possible: first-order → modulo theories with an empty background, since the identity on constructors is a local embedding back.
+Not possible: first-order → modulo theories with an empty background, since the identity on constructors is a local embedding back.
 
 ## Lean framework (`Cslib/Foundations/Logic/`)
 

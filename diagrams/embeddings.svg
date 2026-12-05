@@ -222,14 +222,14 @@
 <polygon fill="none" stroke="#00795a" points="0,-635 0,-798 541,-798 541,-635 0,-635" />
 </g>
 
-<g id="edge3" class="edge">
+<g id="edge3" class="edge no-reverse">
 <title>GE-&gt;EQ</title>
 <path fill="none" stroke="#00795a" stroke-width="1.5" d="M272.5,-554.17C272.5,-577.22 272.5,-602.84 272.5,-626.74" />
 <path fill="none" stroke="transparent" stroke-width="1.5" d="M270.5,-554.17C270.5,-577.22 270.5,-602.84 270.5,-626.74" />
 <path fill="none" stroke="#00795a" stroke-width="1.5" d="M268.5,-554.17C268.5,-577.22 268.5,-602.84 268.5,-626.74" />
 <polygon fill="#00795a" stroke="#00795a" stroke-width="1.5" points="267.7,-626.78 270.5,-634.78 273.3,-626.78 267.7,-626.78" />
 <text text-anchor="start" x="270.5" y="-595.5" font-family="DejaVu Sans" font-size="10.00" fill="#00795a">   localOfGround</text>
-</g>
+<line x1="272.5" y1="-554.77" x2="272.5" y2="-561.17" stroke="white" stroke-width="4" /><line x1="268.5" y1="-554.77" x2="268.5" y2="-561.17" stroke="white" stroke-width="4" /><path d="M272.5,-561.17 C272.5,-555.185 281.5,-555.185 281.5,-561.17" fill="none" stroke="#00795a" stroke-width="1.5" /></g>
 
 <g id="edge5" class="edge no-reverse">
 <title>EQ-&gt;HEF</title>

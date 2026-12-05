@@ -48,11 +48,10 @@ A `ConservativeTranslation` may translate a theory by any function, so one exist
 
 Worked pattern, done once for ground equations → equational theories in `Cslib/Logics/Equational/Local.lean`: (1) present the logic as a `SyntacticLogic`; (2) prove the presentation isomorphic to the existing entailment system of the node; (3) give the `LocalEmbedding`; (4) prove that it agrees with the existing translation through the isomorphisms.
 
-Presentations are in each logic's `Local.lean`; each arrow and each non-existence statement has a file in `Cslib/Logics/Arrows/`. All ten arrows of the diagram other than grounding are proved local. Along eight of them it is also proved that no local embedding goes back; the exceptions are ground equations → equational theories (open) and first-order → modulo theories (a local embedding back exists). Grounding (function-free Horn → propositional Horn) is proved not local. The first-order and modulo presentations are related to the existing systems for infinite `Var`.
+Presentations are in each logic's `Local.lean`; each arrow and each non-existence statement has a file in `Cslib/Logics/Arrows/`. All ten arrows of the diagram other than grounding are proved local. Along nine of them it is also proved that no local embedding goes back; the exception is first-order → modulo theories (a local embedding back exists). Equational theories → ground equations needs two variable names and a function symbol of positive arity. Grounding (function-free Horn → propositional Horn) is proved not local. The first-order and modulo presentations are related to the existing systems for infinite `Var`.
 
 Still to do:
 
-- No local embedding from equational theories to ground equations (`Equational_isEmpty_localEmbedding_ground.lean`, `sorry`). Needs a congruence-closure lemma and a model construction for ground equations; the congruence closure of one ground equation, its quotient model and `Congruence.subterm_of_entails` are proved in the file; the shape analysis of the equation template (two-hole contexts, and the cases term ↦ equation or axiom) remains.
 - No hooked tail is possible on first-order → modulo theories with an empty background: the identity is a local embedding back.
 - First-order → higher-order is proved only for domains in `Type 0` and countably many variable names, because the higher-order presentation fixes the domain universe and names variables by `ℕ`.
 - The constrained Horn presentation has no constant for elements of `D`, so it is not related to queries over `L[[D]]`.
@@ -60,7 +59,7 @@ Still to do:
 
 Design holes:
 
-- `Translation.Uniform` is `sorry`: how to say that constructors differing only in a symbol (a predicate, a variable name) are translated alike. Without it a translation can hide arbitrary information in its choice per symbol.
+- `Translation.Uniform τ RA RB` is defined (`LocalEmbedding.lean`): for each renaming in `RA` some renaming in `RB` commutes with `τ` on closed phrases. Still to do: for each presentation, define the renamings (permutations of variable names, of predicate and function symbols), state that the existing arrows are uniform, and decide whether `LocalEmbedding` should require uniformity, in which case the non-existence statements become weaker and simpler.
 - The sort type of a presented logic is only definitionally equal to its inductive type, and the theory and query types of an entailment system do not unfold for elaboration; `rw` and `Set.image_image` fail and membership needs type ascriptions. Reducible projections or `simp` lemmas per presentation would fix this.
 
 Diagram notation: a double line marks an arrow proved to be a local embedding; a hooked tail (`class="no-reverse"` on the edge in the dot file) marks one for which it is also proved that no local embedding goes back.
