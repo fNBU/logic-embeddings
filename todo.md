@@ -48,11 +48,13 @@ A `ConservativeTranslation` may translate a theory by any function, so one exist
 
 Worked pattern, done once for ground equations → equational theories in `Cslib/Logics/Equational/Local.lean`: (1) present the logic as a `SyntacticLogic`; (2) prove the presentation isomorphic to the existing entailment system of the node; (3) give the `LocalEmbedding`; (4) prove that it agrees with the existing translation through the isomorphisms.
 
-Presentations are in each logic's `Local.lean`; each arrow and each non-existence statement has a file in `Cslib/Logics/Arrows/`. All ten arrows of the diagram other than grounding are proved local. Along nine of them it is also proved that no local embedding goes back; the exception is first-order → modulo theories (a local embedding back exists). Equational theories → ground equations needs two variable names and a function symbol of positive arity. Grounding (function-free Horn → propositional Horn) is proved not local. The first-order and modulo presentations are related to the existing systems for infinite `Var`.
+Presentations are in each logic's `Local.lean`; each arrow and each non-existence statement has a file in `Cslib/Logics/Arrows/`. All eleven arrows of the diagram other than grounding are proved local. Along ten of them it is also proved that no local embedding goes back; the exception is first-order → modulo theories (a local embedding back exists). Equational theories → ground equations needs two variable names and a function symbol of positive arity. Grounding (function-free Horn → propositional Horn) is proved not local, and no local embedding goes back (with infinitely many atoms). The first-order and modulo presentations are related to the existing systems for infinite `Var`.
 
 Still to do:
 
 - No hooked tail is possible on first-order → modulo theories with an empty background: the identity is a local embedding back.
+- Stratified Datalog: prove that the model does not depend on the stratification (Apt, Blair and Walker 1988, Theorem 11); add aggregates if the node is to match Soufflé.
+- Finite propositional Horn → propositional Horn: the identity is local; state it.
 - First-order → higher-order is proved only for domains in `Type 0` and countably many variable names, because the higher-order presentation fixes the domain universe and names variables by `ℕ`.
 - The constrained Horn presentation has no constant for elements of `D`, so it is not related to queries over `L[[D]]`.
 - Query semantics, now settled: in function-free Horn query variables range over `Option Const`; in Horn with function symbols each query variable is a fresh constant; first-order, modulo and higher-order logic have a sentence sort `axiom`, so that sentence and query sorts differ in every logic.
@@ -62,7 +64,7 @@ Design holes:
 - `Translation.Uniform τ RA RB` is defined (`LocalEmbedding.lean`): for each renaming in `RA` some renaming in `RB` commutes with `τ` on closed phrases. Still to do: for each presentation, define the renamings (permutations of variable names, of predicate and function symbols), state that the existing arrows are uniform, and decide whether `LocalEmbedding` should require uniformity, in which case the non-existence statements become weaker and simpler.
 - The sort type of a presented logic is only definitionally equal to its inductive type, and the theory and query types of an entailment system do not unfold for elaboration; `rw` and `Set.image_image` fail and membership needs type ascriptions. Reducible projections or `simp` lemmas per presentation would fix this.
 
-Diagram notation: a double line marks an arrow proved to be a local embedding; a hooked tail (`class="no-reverse"` on the edge in the dot file) marks one for which it is also proved that no local embedding goes back.
+Diagram notation: a double line marks an arrow proved to be a local embedding; a hooked tail (`class="no-reverse"` on the edge in the dot file) marks one for which it is also proved that no local embedding goes back; a struck double stroke at the middle of a single line (`class="not-local"`) marks an arrow proved to have no local embedding in its own direction.
 
 ## Other restrictions of translation, not started
 
@@ -73,7 +75,7 @@ Diagram notation: a double line marks an arrow proved to be a local embedding; a
 
 - Natural translations not yet stated: propositional Horn → Horn with function symbols (atoms as relations with no arguments; propositional Horn has no outgoing arrow); Horn with function symbols → constrained Horn clauses (the background is the algebra of closed terms); first-order logic modulo theories → higher-order logic, for background classes that higher-order logic can axiomatize.
 - No translation, provable by counting even with the unrestricted notion: propositional Horn → finite propositional Horn.
-- Logics used by real tools that the diagram lacks, in the order suggested: full propositional logic (SAT solvers; it has no canonical model yet is decidable, so the boundary line does not coincide with termination); the quantifier-free fragments of SMT, starting with uninterpreted functions, into which ground equations embed; Datalog with stratified negation (non-monotone); then decidable fragments of first-order logic, answer set programming, existential rules, dependent type theory, and the problems of a different shape (model checking, optimisation). `missing-logics-verification.md` has the checked claims.
+- Logics used by real tools that the diagram lacks, in the order suggested: full propositional logic (SAT solvers; it has no canonical model yet is decidable, so the boundary line does not coincide with termination); the quantifier-free fragments of SMT, starting with uninterpreted functions, into which ground equations embed; then decidable fragments of first-order logic, answer set programming, existential rules, dependent type theory, and the problems of a different shape (model checking, optimisation). `missing-logics-verification.md` has the checked claims.
 
 ## Decisions to review
 

@@ -22,7 +22,7 @@ Know when to reach for each automated-reasoning tool (Datalog engines, Prolog, e
 - An arrow that is a proved composition of two drawn arrows is not drawn.
 - The dashed horizontal line separates logics with a canonical model (below) from those without (first-order logic, first-order logic modulo theories, higher-order logic). Edges crossing it have `minlen=2` to leave room.
 - Colour of a coverage row: grey nowhere, light blue Mathlib in part, blue Mathlib or upstream cslib, green the `logic-embeddings` branch of the cslib fork.
-- Pipeline: `just diagrams` runs dot → `boundary_line.py` (the horizontal line) → `arrow_tails.py` (hooked tails) → SVG, and rasterises the PNG from that SVG. `just plain` first runs `plain_dot.py`, which drops coverage rows, Lean names on arrows and the colour legend, and re-lays the diagram out narrower.
+- Pipeline: `just diagrams` runs dot → `boundary_line.py` (the horizontal line) → `arrow_tails.py` (hooked tails, and the struck double stroke on arrows proved not local) → SVG, and rasterises the PNG from that SVG. `just plain` first runs `plain_dot.py`, which drops coverage rows, Lean names on arrows and the colour legend, and re-lays the diagram out narrower.
 - Naming: no "Datalog" in file, module or namespace names (possible trademark); "e.g. Datalog" in docstrings and node titles is fine.
 
 ## What the local-embedding results say, and what they do not
@@ -40,7 +40,7 @@ Two properties of `LocalEmbedding` limit what the non-existence results mean. Th
 
 ### Arrows proved local
 
-All ten arrows of the diagram other than grounding. Hypotheses beyond the presentations' parameters:
+All eleven arrows of the diagram other than grounding, including function-free Horn → stratified Datalog (`StratifiedDatalog.localOfFunctionFree`; a rule becomes a rule with no negated atoms). Hypotheses beyond the presentations' parameters:
 
 - first-order → higher-order (`HigherOrder.localOfFirstOrder`): only for `L : Language.{0, 0}` and `Var : Type` with `[Countable Var]`. The higher-order presentation takes its domains in `Type 0` (for larger universes the statement is false: a theory can have a model in `Type 1` and none in `Type 0`), and names variables by `ℕ`.
 - function-free Horn → constrained Horn (`ConstrainedHorn.localOfFunctionFree`): the background structure is `Option Const`, constants denoting `some c`; with the background `Const` the query readings differ.
@@ -57,6 +57,8 @@ Each statement is `IsEmpty (LocalEmbedding A B)` for the presentations, under th
 - Horn with equality → Horn with function symbols (`FirstOrderHorn.isEmpty_localEmbedding_hornEquality`): needs a term. The empty theory entails `t = t`; the empty Horn program entails nothing. This uses reflexivity only, not the congruence of equality.
 - first-order → Horn with equality (`HornEquality.isEmpty_localEmbedding_firstOrder`), no hypotheses; and → Horn with function symbols, by composition. Queries are atoms, and an atom template cannot express implication.
 - modulo theories → constrained Horn (`ConstrainedHorn.isEmpty_localEmbedding_modulo`), no hypotheses. Same argument.
+- stratified Datalog → function-free Horn (`FunctionFreeHorn.isEmpty_localEmbedding_stratified`): needs two predicates of arity 0. Local embeddings reflect monotonicity; `p :- not q` entails `p`, and adding the fact `q` removes it.
+- propositional Horn → function-free Horn (`FunctionFreeHorn.isEmpty_localEmbedding_horn`): needs infinitely many atoms. Distinct facts translate to distinct rules, so the set of all facts translates to an infinite set, and a function-free Horn theory is finite.
 - higher-order → first-order (`FirstOrderLogic.isEmpty_localEmbedding_higherOrder`), no hypotheses. Local embeddings reflect compactness; the first-order presentation is compact (Łoś's theorem, proved in the file), higher-order logic with standard semantics is not.
 - equational theories → ground equations (`Equational.isEmpty_localEmbedding_ground`): needs two variable names and a function symbol of positive arity. The equation template is analysed by shape; in the remaining case every axiom `w = g^n(v)` entails all equations, and a congruence-closure argument forces all translated queries to share a side.
 
@@ -73,6 +75,7 @@ Not possible: first-order → modulo theories with an empty background, since th
 Entailment is semantic (truth in all models of the appropriate kind) in every logic; `entails_iff_derives` theorems give the operational characterisation where there is one.
 
 - `Propositional/Horn/`: definite Horn programs over atoms. `Closure.lean` (models, least model as a closure operator, derivability), `NaiveEvaluation.lean` (finite programs, evaluation terminates and computes the least model), `Consequence.lean` (`Horn.entailmentSystem`, `Horn.finEntailmentSystem`, `finEmbedding`, `mapEmbedding` for renaming atoms).
+- `StratifiedDatalog/`: function-free rules with negated body atoms, stratifications, and the model computed stratum by stratum (`Local.lean`). Entailment quantifies over all stratifications; that the model does not depend on the stratification (Apt, Blair and Walker 1988) is not proved. Aggregates, arithmetic and records of Soufflé are not modelled.
 - `FunctionFreeHorn/`: rules over predicates applied to variables and constants. `Match.lean` defines matches under partial assignments and the Herbrand models closed under them. `Consequence.lean` defines `Theory` (a safe program with input facts whose predicates are not rule heads) and `entailmentSystem`. `Basic.lean`, `LeastModel.lean`, `SemiNaive.lean` and `Automata.lean` use instances under total assignments, which agree with matches when a constant exists; they contain evaluation by grounding, semi-naive evaluation and the encoding of finite automata.
 - `FirstOrderHorn/`: definite Horn programs over a Mathlib first-order language. The Herbrand universe is the closed terms together with one additional constant, so it is never empty.
 - `Equational/`: sets of equations between terms, entailment over nonempty structures. Ground equations are the case with no variables. `Local.lean` presents the logic as a `SyntacticLogic` and proves the presentation isomorphic to `Equational.entailmentSystem`.
