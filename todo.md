@@ -3,7 +3,7 @@
 ## Where things are
 
 - The Lean work is in the submodule `cslib/`, branch `logic-embeddings` of `github.com/fNBU/cslib` (a fork of `leanprover/cslib`); locally the branch is `review-fixes`.
-- Commands (`just` lists them): `just all` renders the diagrams and `arrows.html`; `just lean-build`, `just lean-lint`; `just lean-check` also fails on any `sorry`, which is expected to fail while the holes listed below exist.
+- Commands (`just` lists them): `just all` renders the diagrams and `arrows.html`; `just lean-build`, `just lean-lint`; `just lean-check` also fails on any `sorry`.
 - Lean conventions: code wraps at 120 to 128 columns, comments and docstrings are not hard-wrapped, and the long-line linter is off in `cslib/lakefile.toml`. Run build tools under `nice -n19`.
 - Working method: the main session writes definitions and statements (with `sorry`), Sonnet agents fill the proofs in parallel, one file per agent, and the main session then runs the full build, `lake lint`, and `#print axioms` on the results before committing. Agents have several times found a statement to be false; a reported counterexample is an acceptable outcome and the statement is then corrected.
 - Framework files: `Cslib/Foundations/Logic/EntailmentSystem.lean` (`EntailmentSystem`, `ConservativeTranslation`, `Isomorphism`, `Agrees`), `Phrase.lean` and `LocalEmbedding.lean` (syntax signatures, templates, `LocalEmbedding`). One directory per logic under `Cslib/Logics/`: `Propositional/Horn`, `FunctionFreeHorn`, `FirstOrderHorn`, `Equational`, `HornEquality`, `ConstrainedHorn`, `FirstOrder` (plain and `Modulo`), `HigherOrder`.
@@ -28,7 +28,7 @@ The reviewer could not open these, and the docstrings cite weaker sources in the
 
 ## After the review fixes
 
-- **Diagram and post.** Node texts in `diagrams/embeddings.dot` and the wording of `arrows.md` should be checked against the corrected definitions once the stages above are done (the nodes for function-free Horn and Horn with equality were updated; the others were not).
+- **Diagram and post.** Node texts in `diagrams/embeddings.dot` and the wording of `arrows.md` should be checked against the corrected definitions once the stages above are done.
 - **egglog as its own node.** Its semantics (a fixpoint over a database of partial functions with merges and fresh identifiers; Zhang et al., PLDI 2023, sections 3.2 and 4.2) is not defined in Lean, and the diagram has no node for it.
 - **Guarantee theorems.** `Program.mem_eval_iff` and the semi-naive results are stated for the older total-assignment definitions (`Program.Derives`); restate them for `FunctionFreeHorn.entailmentSystem` through `entails_iff_derives`.
 
@@ -36,22 +36,20 @@ The reviewer could not open these, and the docstrings cite weaker sources in the
 
 A `ConservativeTranslation` may translate a theory by any function, so one exists between almost any two logics and "no translation exists" is false for most pairs. The restriction adopted is Felleisen-style: each constructor of the source syntax becomes a fixed template of the target syntax, and a theory is translated one sentence at a time (`Cslib.Logic.LocalEmbedding`).
 
-Worked pattern, done once for ground equations → equational theories in `Cslib/Logics/Equational/Local.lean`: (1) present the logic as a `SyntacticLogic`; (2) prove the presentation isomorphic to the existing entailment system of the node; (3) give the `LocalEmbedding`; (4) prove that it agrees with the existing translation through the isomorphisms.
+Pattern for a new arrow (example: `Cslib/Logics/Equational/Local.lean`): (1) present the logic as a `SyntacticLogic`; (2) prove the presentation isomorphic to the existing entailment system of the node; (3) give the `LocalEmbedding`; (4) prove that it agrees with the existing translation through the isomorphisms.
 
-Presentations are in each logic's `Local.lean`; each arrow and each non-existence statement has a file in `Cslib/Logics/Arrows/`. All eleven arrows of the diagram other than grounding are proved local. Along ten of them it is also proved that no local embedding goes back; the exception is first-order → modulo theories (a local embedding back exists). Equational theories → ground equations needs two variable names and a function symbol of positive arity. Grounding (function-free Horn → propositional Horn) is proved not local, and no local embedding goes back (with infinitely many atoms). The first-order and modulo presentations are related to the existing systems for infinite `Var`.
+Presentations are in each logic's `Local.lean`; each arrow and each non-existence statement has a file in `Cslib/Logics/Arrows/`.
 
 Still to do:
 
-- No hooked tail is possible on first-order → modulo theories with an empty background: the identity is a local embedding back.
 - Stratified Datalog: prove that the model does not depend on the stratification (Apt, Blair and Walker 1988, Theorem 11); add aggregates if the node is to match Soufflé.
 - Finite propositional Horn → propositional Horn: the identity is local; state it.
 - First-order → higher-order is proved only for domains in `Type 0` and countably many variable names, because the higher-order presentation fixes the domain universe and names variables by `ℕ`.
 - The constrained Horn presentation has no constant for elements of `D`, so it is not related to queries over `L[[D]]`.
-- Query semantics, now settled: in function-free Horn query variables range over `Option Const`; in Horn with function symbols each query variable is a fresh constant; first-order, modulo and higher-order logic have a sentence sort `axiom`, so that sentence and query sorts differ in every logic.
 
 Design holes:
 
-- `Translation.Uniform τ RA RB` is defined (`LocalEmbedding.lean`): for each renaming in `RA` some renaming in `RB` commutes with `τ` on closed phrases. Still to do: for each presentation, define the renamings (permutations of variable names, of predicate and function symbols), state that the existing arrows are uniform, and decide whether `LocalEmbedding` should require uniformity, in which case the non-existence statements become weaker and simpler.
+- Uniformity (`Translation.Uniform` in `LocalEmbedding.lean`): for each presentation, define the renamings (permutations of variable names, of predicate and function symbols), state that the existing arrows are uniform, and decide whether `LocalEmbedding` should require uniformity, in which case the non-existence statements become weaker and simpler.
 - The sort type of a presented logic is only definitionally equal to its inductive type, and the theory and query types of an entailment system do not unfold for elaboration; `rw` and `Set.image_image` fail and membership needs type ascriptions. Reducible projections or `simp` lemmas per presentation would fix this.
 
 Diagram notation: a double line marks an arrow proved to be a local embedding; a hooked tail (`class="no-reverse"` on the edge in the dot file) marks one for which it is also proved that no local embedding goes back; a struck double stroke at the middle of a single line (`class="not-local"`) marks an arrow proved to have no local embedding in its own direction.
